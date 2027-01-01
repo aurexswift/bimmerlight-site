@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090B" />
+  <title>Bimmer Light • BMW BL — მთავარი</title>
+  <meta name="description" content="BMW-ს ფარების აღდგენა ისანში, თბილისი." />
+  <link rel="canonical" href="https://bimmerlight.ge/" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            carbon: '#121216',
+            hairline: '#272730',
+            neon: '#FF1E2E',
+            neonDark: '#C81020'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'Inter', 'sans-serif'],
+            display: ['Inter', '"Noto Sans Georgian"', 'sans-serif']
+          },
+          boxShadow: {
+            'neon-sm': '0 0 18px rgba(255,30,46,0.28)',
+            'neon-soft': '0 12px 32px rgba(0,0,0,0.45), 0 0 22px rgba(255,30,46,0.10)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(255, 30, 46, 0.065), transparent 34%),
+        radial-gradient(circle at 86% 4%, rgba(255, 30, 46, 0.045), transparent 30%),
+        linear-gradient(45deg, rgba(255,255,255,0.014) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.014) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.014) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.014) 75%);
+      background-size: 100% 100%, 100% 100%, 16px 16px, 16px 16px, 16px 16px, 16px 16px;
+      color: #E4E4E7;
+      font-family: 'Noto Sans Georgian', Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .metal-card {
+      background: linear-gradient(160deg, rgba(22,22,28,0.95) 0%, rgba(14,14,18,0.98) 100%);
+      border: 1px solid #272730;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.42);
+    }
+
+    .metal-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .metal-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,30,46,0.52);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.55), 0 0 22px rgba(255,30,46,0.12);
+    }
+
+    .photo-vignette {
+      position: relative;
+      overflow: hidden;
+      background-color: #0d0d11;
+    }
+
+    .photo-vignette::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow:
+        inset 28px 0 34px -12px rgba(9,9,11,0.82),
+        inset -28px 0 34px -12px rgba(9,9,11,0.82),
+        inset 0 -38px 40px -10px rgba(9,9,11,0.88),
+        inset 0 16px 24px -12px rgba(9,9,11,0.55);
+      z-index: 2;
+    }
+
+    /* ==================== URGENCY TIMER EFFECTS ==================== */
+    @keyframes secPulse {
+      0%, 100% {
+        border-color: rgba(255,30,46,0.42);
+        box-shadow: 0 0 0 rgba(255,30,46,0);
+        background: #0e090c;
+      }
+      50% {
+        border-color: #FF1E2E;
+        box-shadow: 0 0 18px rgba(255,30,46,0.55), inset 0 0 10px rgba(255,30,46,0.18);
+        background: #1b0b10;
+      }
+    }
+
+    @keyframes tickPop {
+      0% { transform: scale(1.16); color: #FF6B75; }
+      100% { transform: scale(1); color: inherit; }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(240%); }
+    }
+
+    @keyframes urgentBorder {
+      0%, 100% { border-color: rgba(255,30,46,0.35); }
+      50% { border-color: rgba(255,30,46,0.85); }
+    }
+
+    .timer-box {
+      position: relative;
+      background: #0c0c10;
+      border: 1px solid rgba(255,30,46,0.32);
+      border-radius: 0.65rem;
+      padding: 0.36rem 0.25rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .timer-sec-pulse {
+      animation: secPulse 1s ease-in-out infinite;
+    }
+
+    .tick-pop {
+      display: inline-block;
+      animation: tickPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .urgency-shell {
+      position: relative;
+      border-radius: 1rem;
+      background: linear-gradient(155deg, rgba(255,30,46,0.08), rgba(12,12,16,0.92));
+      border: 1px solid rgba(255,30,46,0.34);
+      padding: 0.75rem;
+      animation: urgentBorder 2.4s ease-in-out infinite;
+    }
+
+    .urgency-shell.is-critical {
+      background: linear-gradient(155deg, rgba(255,30,46,0.16), rgba(20,9,13,0.95));
+      box-shadow: 0 0 24px rgba(255,30,46,0.16);
+    }
+
+    .urgency-track {
+      position: relative;
+      width: 100%;
+      height: 0.45rem;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+
+    .urgency-fill {
+      position: relative;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #C81020 0%, #FF1E2E 65%, #FF6B75 100%);
+      transition: width 0.5s ease;
+      overflow: hidden;
+    }
+
+    .urgency-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: shimmerSweep 2.1s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .timer-sec-pulse, .tick-pop, .urgency-fill::after, .urgency-shell {
+        animation: none !important;
+      }
+    }
+
+    .ba-container {
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+      cursor: ew-resize;
+      user-select: none;
+    }
+
+    .ba-after {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #FF1E2E;
+      box-shadow: 0 0 14px rgba(255,30,46,0.75);
+      z-index: 4;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: #FF1E2E;
+      border: 3px solid #09090B;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(255,30,46,0.5);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #272730; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF1E2E; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 lg:py-14 space-y-14">
+    <!-- Hero -->
+    <section class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neon/10 border border-neon/30 text-red-300 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-neon animate-pulse"></span>
+          BMW ფარების სერვისი • ისანი, თბილისი
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-[1.18] tracking-tight">
+          დაუბრუნე შენს <span class="text-neon">BMW</span>-ს ქარხნული სინათლე
+        </h1>
+
+        <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-xl">
+          Bi-LED რეტროფიტი, პოლირება და კერამიკა, Angel Eyes და ჰერმეტიზაცია ისანში — სუფთა ოპტიკა და თვალისთვის კომფორტული განათება.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="services.html" onclick="trackCta('Hero სერვისები')" class="px-6 py-3.5 rounded-2xl bg-neon hover:bg-neonDark text-white font-bold text-sm shadow-neon-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-bolt"></i> სერვისები
+          </a>
+          <a href="booking.html" onclick="trackCta('Hero დაჯავშნა')" class="px-6 py-3.5 rounded-2xl bg-carbon hover:bg-white/5 border border-hairline text-zinc-100 font-bold text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-calendar-check text-neon"></i> დაჯავშნა
+          </a>
+        </div>
+
+        <!-- Live Offer Strip -->
+        <div id="heroOfferTimer" data-timer-end="" class="urgency-shell max-w-xl space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-white flex items-center gap-1.5">
+              <i class="fa-solid fa-fire-flame-curved text-neon animate-pulse"></i>
+              <span class="urgency-status">ფასდაკლების ფანჯარა იხურება</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-md bg-neon/15 border border-neon/35 text-red-300 text-[10px] font-bold">
+              დარჩა 2 სლოტი კვირაში
+            </span>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <div class="timer-box"><div class="t-d font-display font-black text-base text-white leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">დღ</div></div>
+            <div class="timer-box"><div class="t-h font-display font-black text-base text-white leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">სთ</div></div>
+            <div class="timer-box"><div class="t-m font-display font-black text-base text-white leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">წთ</div></div>
+            <div class="timer-box timer-sec-pulse"><div class="t-s font-display font-black text-base text-neon leading-none">00</div><div class="text-[10px] text-red-300 mt-0.5">წმ</div></div>
+          </div>
+          <div class="urgency-track"><div class="t-bar urgency-fill" style="width: 68%"></div></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 pt-1">
+          <div class="rounded-2xl bg-carbon/90 border border-hairline p-3.5">
+            <div class="font-display font-black text-xl text-amber-400">4.9★</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">შეფასება</div>
+          </div>
+          <div class="rounded-2xl bg-carbon/90 border border-hairline p-3.5">
+            <div class="font-display font-black text-xl text-white">420+</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">პროექტი</div>
+          </div>
+          <div class="rounded-2xl bg-carbon/90 border border-hairline p-3.5">
+            <div class="font-display font-black text-xl text-neon">24 თვე</div>
+            <div class="text-[11px] text-zinc-400 mt-0.5">გარანტია</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 metal-card rounded-3xl p-3 space-y-2.5">
+        <div id="heroBaSlider" class="ba-container photo-vignette rounded-2xl aspect-[16/10] w-full">
+          <img id="heroBeforeImg" src="" alt="მანამდე" class="w-full h-full object-cover opacity-80 grayscale-[35%] brightness-75" onerror="handleImgError(this,'BEFORE')" />
+          <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/75 border border-white/10 text-[10px] font-bold text-zinc-300">Before</span>
+          <div id="heroBaAfter" class="ba-after">
+            <img id="heroAfterImg" src="" alt="შემდეგ" class="h-full max-w-none object-cover" onerror="handleImgError(this,'AFTER')" />
+          </div>
+          <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-neon/90 text-[10px] font-bold text-white">After</span>
+          <div id="heroBaHandle" class="ba-handle">
+            <div class="ba-knob"><i class="fa-solid fa-left-right text-xs"></i></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between px-2 text-[11px] text-zinc-400">
+          <span><i class="fa-solid fa-hand-pointer text-neon mr-1.5"></i>გაასრიალე შედარებისთვის</span>
+          <a href="gallery.html" class="text-red-300 hover:text-neon font-bold transition">გალერეა →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Services -->
+    <section class="space-y-5">
+      <div class="flex items-end justify-between gap-3">
+        <div>
+          <span class="text-neon text-xs font-bold uppercase tracking-wider">ტოპ არჩევანი</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">პოპულარული სერვისები</h2>
+        </div>
+        <a href="services.html" class="text-xs font-bold text-zinc-400 hover:text-white transition">ყველა →</a>
+      </div>
+      <div id="homePopularGrid" class="grid md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="space-y-4 max-w-4xl">
+      <div>
+        <span class="text-neon text-xs font-bold uppercase tracking-wider">FAQ</span>
+        <h2 class="text-2xl font-black text-white mt-1">ხშირად დასმული კითხვები</h2>
+      </div>
+      <div id="faqList" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    mountShell('home');
+    initAnalyticsForPage('home');
+
+    document.getElementById('heroBeforeImg').src = state.settings.heroBefore;
+    document.getElementById('heroAfterImg').src = state.settings.heroAfter;
+    initBaSlider('heroBaSlider', 'heroBaAfter', 'heroBaHandle', 'heroAfterImg');
+
+    const popularServices = state.services.slice(0, 3);
+    document.getElementById('homePopularGrid').innerHTML = popularServices.map(renderServiceCard).join('');
+
+    // Hero timer uses nearest active service deadline (or 36h fallback)
+    const heroTimer = document.getElementById('heroOfferTimer');
+    const nearestEnd = popularServices
+      .map(s => s.timerEnd ? new Date(s.timerEnd).getTime() : NaN)
+      .filter(t => Number.isFinite(t) && t > Date.now())
+      .sort((a, b) => a - b)[0] || (Date.now() + 36 * 3600 * 1000);
+    heroTimer.dataset.timerEnd = new Date(nearestEnd).toISOString();
+
+    function enhanceUrgencyTimers() {
+      const now = Date.now();
+      document.querySelectorAll('[data-timer-end]').forEach(el => {
+        const rawEnd = el.dataset.timerEnd;
+        const endMs = rawEnd ? new Date(rawEnd).getTime() : now + 24 * 3600 * 1000;
+        const diff = Math.max(0, endMs - now);
+
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+
+        const setDigit = (selector, val, animate) => {
+          const node = el.querySelector(selector);
+          if (!node) return;
+          const next = String(val).padStart(2, '0');
+          if (node.textContent !== next) {
+            node.textContent = next;
+            if (animate) {
+              node.classList.remove('tick-pop');
+              void node.offsetWidth;
+              node.classList.add('tick-pop');
+            }
+          }
+        };
+
+        setDigit('.t-d', d, false);
+        setDigit('.t-h', h, false);
+        setDigit('.t-m', m, false);
+        setDigit('.t-s', s, true);
+
+        const shell = el.closest('.urgency-shell') || el;
+        const statusEl = el.querySelector('.urgency-status');
+        const isCritical = diff > 0 && diff <= 6 * 3600 * 1000;
+        shell.classList.toggle('is-critical', isCritical);
+        if (statusEl) {
+          statusEl.textContent = diff <= 0
+            ? 'აქცია დასრულდა'
+            : isCritical
+              ? 'სულ რამდენიმე საათი დარჩა!'
+              : 'ფასდაკლების ფანჯარა იხურება';
+        }
+
+        const bar = el.querySelector('.t-bar');
+        if (bar) {
+          const ratio = Math.max(8, Math.min(100, (diff / (4 * 86400000)) * 100));
+          bar.style.width = `${ratio.toFixed(1)}%`;
+        }
+      });
+    }
+
+    document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `
+      <div class="metal-card rounded-2xl overflow-hidden">
+        <button onclick="document.getElementById('faq${i}').classList.toggle('hidden')" class="w-full px-5 py-4 flex justify-between items-center gap-3 text-left text-sm font-bold text-zinc-100 hover:text-white transition">
+          <span>${f.q}</span>
+          <i class="fa-solid fa-chevron-down text-neon text-xs shrink-0"></i>
+        </button>
+        <div id="faq${i}" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-hairline/60 pt-3">${f.a}</div>
+      </div>
+    `).join('');
+
+    enhanceUrgencyTimers();
+    setInterval(enhanceUrgencyTimers, 1000);
+  </script>
+</body>
+</html>

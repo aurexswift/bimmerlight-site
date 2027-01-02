@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090B" />
+  <title>დაჯავშნა | Bimmer Light • BMW BL</title>
+  <meta name="description" content="BMW-ს ფარების ონლაინ დაჯავშნა, IBAN ბეს გადახდა და სტატუსის შემოწმება — Bimmer Light • ისანი, თბილისი." />
+  <link rel="canonical" href="https://bimmerlight.ge/booking.html" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            carbon: '#121216',
+            hairline: '#272730',
+            neon: '#FF1E2E',
+            neonDark: '#C81020'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'Inter', 'sans-serif'],
+            display: ['Inter', '"Noto Sans Georgian"', 'sans-serif']
+          },
+          boxShadow: {
+            'neon-sm': '0 0 18px rgba(255,30,46,0.28)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(255, 30, 46, 0.065), transparent 34%),
+        radial-gradient(circle at 86% 4%, rgba(255, 30, 46, 0.045), transparent 30%),
+        linear-gradient(45deg, rgba(255,255,255,0.014) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.014) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.014) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.014) 75%);
+      background-size: 100% 100%, 100% 100%, 16px 16px, 16px 16px, 16px 16px, 16px 16px;
+      color: #E4E4E7;
+      font-family: 'Noto Sans Georgian', Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .metal-card {
+      background: linear-gradient(160deg, rgba(22,22,28,0.95) 0%, rgba(14,14,18,0.98) 100%);
+      border: 1px solid #272730;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.42);
+    }
+
+    @keyframes secPulse {
+      0%, 100% { border-color: rgba(255,30,46,0.42); box-shadow: 0 0 0 rgba(255,30,46,0); background: #0e090c; }
+      50% { border-color: #FF1E2E; box-shadow: 0 0 16px rgba(255,30,46,0.52), inset 0 0 10px rgba(255,30,46,0.16); background: #1b0b10; }
+    }
+    @keyframes tickPop { 0% { transform: scale(1.16); color: #FF6B75; } 100% { transform: scale(1); color: inherit; } }
+    @keyframes shimmerSweep { 0% { transform: translateX(-120%); } 100% { transform: translateX(240%); } }
+    @keyframes urgentBorder { 0%, 100% { border-color: rgba(255,30,46,0.34); } 50% { border-color: rgba(255,30,46,0.85); } }
+
+    .timer-box { position: relative; background: #0c0c10; border: 1px solid rgba(255,30,46,0.32); border-radius: 0.65rem; padding: 0.34rem 0.25rem; text-align: center; overflow: hidden; }
+    .timer-sec-pulse { animation: secPulse 1s ease-in-out infinite; }
+    .tick-pop { display: inline-block; animation: tickPop 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+    .urgency-shell { position: relative; border-radius: 1.25rem; background: linear-gradient(155deg, rgba(255,30,46,0.08), rgba(12,12,16,0.94)); border: 1px solid rgba(255,30,46,0.34); padding: 0.9rem 1rem; animation: urgentBorder 2.4s ease-in-out infinite; }
+    .urgency-shell.is-critical { background: linear-gradient(155deg, rgba(255,30,46,0.16), rgba(20,9,13,0.96)); box-shadow: 0 0 24px rgba(255,30,46,0.16); }
+    .urgency-track { position: relative; width: 100%; height: 0.45rem; border-radius: 9999px; background: rgba(255,255,255,0.07); overflow: hidden; }
+    .urgency-fill { position: relative; height: 100%; border-radius: 9999px; background: linear-gradient(90deg, #C81020 0%, #FF1E2E 65%, #FF6B75 100%); transition: width 0.45s ease; overflow: hidden; }
+    .urgency-fill::after { content: ''; position: absolute; inset: 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent); animation: shimmerSweep 2.1s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .timer-sec-pulse, .tick-pop, .urgency-fill::after, .urgency-shell { animation: none !important; }
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #272730; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF1E2E; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 lg:py-14 space-y-8">
+    <!-- Header -->
+    <div class="space-y-2">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/10 border border-neon/30 text-red-300 text-xs font-bold">
+        <span class="w-2 h-2 rounded-full bg-neon animate-pulse"></span>
+        ონლაინ ჩაწერა • ისანი, თბილისი
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">ონლაინ დაჯავშნა</h1>
+      <p class="text-sm text-zinc-400 leading-relaxed">
+        შეავსე ფორმა, მიიღე ჯავშნის კოდი (<span class="text-zinc-200 font-display font-bold">BL-XXXX</span>) და დააფიქსირე ადგილი ბეს ჩარიცხვით.
+      </p>
+    </div>
+
+    <!-- Urgency Timer -->
+    <div id="bookingOfferTimer" data-timer-end="" class="urgency-shell space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-bold text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-fire-flame-curved text-neon animate-pulse"></i>
+          <span class="urgency-status">ფასდაკლების ფანჯარა იხურება</span>
+        </span>
+        <span id="bookingSlotsBadge" class="px-2 py-0.5 rounded-md bg-neon/15 border border-neon/35 text-red-300 text-[10px] font-bold">
+          დარჩა 2 თავისუფალი სლოტი
+        </span>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <div class="timer-box"><div class="t-d font-display font-black text-base text-white leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">დღ</div></div>
+        <div class="timer-box"><div class="t-h font-display font-black text-base text-white leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">სთ</div></div>
+        <div class="timer-box"><div class="t-m font-display font-black text-base text-white leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">წთ</div></div>
+        <div class="timer-box timer-sec-pulse"><div class="t-s font-display font-black text-base text-neon leading-none">00</div><div class="text-[10px] text-red-300 mt-0.5">წმ</div></div>
+      </div>
+      <div class="urgency-track"><div class="t-bar urgency-fill" style="width: 68%"></div></div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Booking Form -->
+      <form onsubmit="submitBooking(event)" class="lg:col-span-7 metal-card rounded-3xl p-6 space-y-4">
+        <h2 class="text-base font-black text-white flex items-center gap-2">
+          <i class="fa-solid fa-calendar-check text-neon"></i>
+          ვიზიტის დეტალები
+        </h2>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="bName" class="block text-xs text-zinc-400 mb-1.5">სახელი</label>
+            <input
+              id="bName"
+              required
+              placeholder="მაგ: დავითი"
+              class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition"
+            />
+          </div>
+          <div>
+            <label for="bPhone" class="block text-xs text-zinc-400 mb-1.5">ტელეფონი</label>
+            <input
+              id="bPhone"
+              required
+              placeholder="+995 5XX XX XX XX"
+              class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="bModel" class="block text-xs text-zinc-400 mb-1.5">BMW მოდელი და წელი</label>
+          <input
+            id="bModel"
+            required
+            placeholder="მაგ: BMW E92 2009"
+            class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-500 outline-none transition"
+          />
+        </div>
+
+        <div>
+          <label for="bService" class="block text-xs text-zinc-400 mb-1.5">აირჩიე სერვისი</label>
+          <select
+            id="bService"
+            class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-4 py-3 text-sm text-zinc-100 outline-none transition"
+          ></select>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="bDate" class="block text-xs text-zinc-400 mb-1.5">სასურველი დღე</label>
+            <input
+              id="bDate"
+              type="date"
+              required
+              class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-4 py-3 text-sm text-zinc-100 outline-none transition"
+            />
+          </div>
+          <div>
+            <label for="bTime" class="block text-xs text-zinc-400 mb-1.5">სასურველი საათი</label>
+            <select
+              id="bTime"
+              required
+              class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-4 py-3 text-sm text-zinc-100 outline-none transition"
+            >
+              <option value="10:00">10:00</option>
+              <option value="12:00">12:00</option>
+              <option value="14:00">14:00</option>
+              <option value="16:00">16:00</option>
+              <option value="18:00">18:00</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          id="bSubmitBtn"
+          type="submit"
+          class="w-full py-3.5 rounded-xl bg-neon hover:bg-neonDark text-white font-bold text-sm shadow-neon-sm transition flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-bolt"></i>
+          ჯავშნის კოდის მიღება
+        </button>
+
+        <div id="bResult" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/35 p-4 text-xs text-emerald-300 font-bold space-y-1"></div>
+      </form>
+
+      <!-- IBAN & Status Column -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="metal-card rounded-3xl p-6 space-y-3 text-xs border-amber-500/20">
+          <div class="font-black text-white text-sm flex items-center gap-2">
+            <i class="fa-solid fa-building-columns text-amber-400"></i>
+            ბეს გადახდა (IBAN)
+          </div>
+          <div id="ibanBox" class="font-display text-zinc-100 bg-obsidian p-3.5 rounded-xl border border-hairline break-all leading-relaxed"></div>
+          <p class="text-[11px] text-zinc-400 leading-relaxed">
+            დანიშნულებაში მიუთითე ჯავშნის კოდი. ბე არ ბრუნდება, თუმცა ვიზიტისას სრულად გამოაკლდება საერთო ჯამს.
+          </p>
+          <button
+            type="button"
+            onclick="copyText(state.settings?.iban || '','IBAN დაკოპირდა')"
+            class="w-full px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-hairline text-white font-bold transition flex items-center justify-center gap-2"
+          >
+            <i class="fa-regular fa-copy text-neon"></i>
+            IBAN-ის კოპირება
+          </button>
+        </div>
+
+        <div class="metal-card rounded-3xl p-6 space-y-3 text-xs">
+          <div class="font-black text-white text-sm flex items-center gap-2">
+            <i class="fa-solid fa-magnifying-glass text-neon"></i>
+            სტატუსის შემოწმება
+          </div>
+          <div class="flex gap-2">
+            <input
+              id="statusCodeInput"
+              placeholder="BL-XXXX"
+              class="flex-1 bg-obsidian border border-hairline focus:border-neon rounded-xl px-3.5 py-2.5 text-zinc-100 placeholder:text-zinc-500 uppercase outline-none transition"
+            />
+            <button
+              type="button"
+              onclick="checkStatus()"
+              class="px-4 py-2.5 rounded-xl bg-neon hover:bg-neonDark text-white font-bold shadow-neon-sm transition"
+            >
+              ძებნა
+            </button>
+          </div>
+          <div id="statusResult" class="text-zinc-300"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    function renderBookingPage() {
+      const s = state.settings || {};
+      const services = Array.isArray(state.services) ? state.services : [];
+
+      const sel = document.getElementById('bService');
+      sel.innerHTML = services.map(srv => `<option value="${srv.id}">${srv.title}</option>`).join('');
+      const qSrv = new URLSearchParams(location.search).get('service');
+      if (qSrv && services.some(srv => srv.id === qSrv)) sel.value = qSrv;
+
+      const dateInp = document.getElementById('bDate');
+      if (dateInp) {
+        const todayIso = new Date().toISOString().slice(0, 10);
+        dateInp.min = todayIso;
+        if (!dateInp.value) dateInp.value = todayIso;
+      }
+
+      const slotsBadge = document.getElementById('bookingSlotsBadge');
+      if (slotsBadge) {
+        slotsBadge.textContent = `დარჩა ${Number(s.slotsLeft ?? 2)} თავისუფალი სლოტი`;
+      }
+
+      document.getElementById('ibanBox').textContent =
+        `${s.bankName || ''} — ${s.iban || ''} (ბე: ${s.depositAmount ?? 50} ₾)`;
+
+      const bookingTimer = document.getElementById('bookingOfferTimer');
+      const nearestEnd = (s.promoEnd ? new Date(s.promoEnd).getTime() : NaN)
+        || services
+          .map(srv => srv.timerEnd ? new Date(srv.timerEnd).getTime() : NaN)
+          .filter(t => Number.isFinite(t) && t > Date.now())
+          .sort((a, b) => a - b)[0]
+        || (Date.now() + 36 * 3600 * 1000);
+      bookingTimer.dataset.timerEnd = new Date(nearestEnd).toISOString();
+    }
+
+    function enhanceUrgencyTimers() {
+      const now = Date.now();
+      document.querySelectorAll('[data-timer-end]').forEach(el => {
+        const rawEnd = el.dataset.timerEnd;
+        const endMs = rawEnd ? new Date(rawEnd).getTime() : now + 24 * 3600 * 1000;
+        const diff = Math.max(0, endMs - now);
+
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+
+        const setDigit = (selector, val, animate) => {
+          const node = el.querySelector(selector);
+          if (!node) return;
+          const next = String(val).padStart(2, '0');
+          if (node.textContent !== next) {
+            node.textContent = next;
+            if (animate) {
+              node.classList.remove('tick-pop');
+              void node.offsetWidth;
+              node.classList.add('tick-pop');
+            }
+          }
+        };
+
+        setDigit('.t-d', d, false);
+        setDigit('.t-h', h, false);
+        setDigit('.t-m', m, false);
+        setDigit('.t-s', s, true);
+
+        const shell = el.closest('.urgency-shell') || el;
+        const statusEl = el.querySelector('.urgency-status');
+        const isCritical = diff > 0 && diff <= 6 * 3600 * 1000;
+        shell.classList.toggle('is-critical', isCritical);
+        if (statusEl) {
+          statusEl.textContent = diff <= 0
+            ? 'აქცია დასრულდა'
+            : isCritical
+              ? 'სულ რამდენიმე საათი დარჩა!'
+              : 'ფასდაკლების ფანჯარა იხურება';
+        }
+
+        const bar = el.querySelector('.t-bar');
+        if (bar) {
+          const ratio = Math.max(8, Math.min(100, (diff / (4 * 86400000)) * 100));
+          bar.style.width = `${ratio.toFixed(1)}%`;
+        }
+      });
+    }
+
+    async function syncBookingToServer(booking) {
+      try {
+        const res = await fetch('/api/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(booking)
+        });
+        if (res.ok) return true;
+      } catch {}
+
+      if (typeof saveStateToServer === 'function') {
+        try {
+          const ok = await saveStateToServer();
+          if (ok !== false) return true;
+        } catch {}
+      }
+
+      try {
+        const res = await fetch('/api/state', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(state)
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    async function submitBooking(e) {
+      e.preventDefault();
+      const btn = document.getElementById('bSubmitBtn');
+      if (btn) btn.disabled = true;
+
+      try {
+        await loadStateFromServer();
+
+        const sel = document.getElementById('bService');
+        const services = Array.isArray(state.services) ? state.services : [];
+        const srv = services.find(s => s.id === sel.value) || services[0] || { id: 'custom', title: 'BMW სერვისი' };
+
+        const existingCodes = new Set((state.bookings || []).map(b => b.code));
+        let code = 'BL-' + Math.floor(1000 + Math.random() * 9000);
+        while (existingCodes.has(code)) code = 'BL-' + Math.floor(1000 + Math.random() * 9000);
+
+        const slotDate = document.getElementById('bDate').value;
+        const slotTime = document.getElementById('bTime').value;
+        const createdAt = new Date().toISOString();
+
+        const booking = {
+          id: 'b_' + Date.now(),
+          code,
+          name: bName.value.trim(),
+          phone: bPhone.value.trim(),
+          model: bModel.value.trim(),
+          serviceId: srv.id,
+          serviceTitle: srv.title,
+          slotDate,
+          slotTime,
+          date: slotDate,
+          time: slotTime,
+          createdAt,
+          status: 'Pending'
+        };
+
+        state.bookings = Array.isArray(state.bookings) ? state.bookings : [];
+        state.bookings.unshift(booking);
+
+        trackCta('დაჯავშნის ღილაკი');
+        persistState();
+
+        const synced = await syncBookingToServer(booking);
+
+        e.target.reset();
+        renderBookingPage();
+
+        const res = document.getElementById('bResult');
+        res.classList.remove('hidden');
+        res.innerHTML = `
+          <div><i class="fa-solid fa-circle-check mr-1.5"></i> ჯავშანი მიღებულია! კოდი: <span class="font-display text-white">${code}</span> (Pending)</div>
+          <div class="text-[11px] text-emerald-200/90 font-normal">შეკვეთა: ${escapeAttr(booking.serviceTitle)} • დღე/საათი: ${escapeAttr(slotDate)} ${escapeAttr(slotTime)}</div>
+          <div class="text-[11px] font-normal ${synced ? 'text-emerald-300' : 'text-amber-300'}">${synced ? 'გაიგზავნა სერვერზე (ადმინში გამოჩნდება)' : 'შენახულია ლოკალურად (სერვერთან კავშირი გადასამოწმებელია)'}</div>
+        `;
+        showToast(`ჯავშანი ${code} შეიქმნა`);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function checkStatus() {
+      await loadStateFromServer();
+      const code = statusCodeInput.value.trim().toUpperCase();
+      const found = (state.bookings || []).find(b => (b.code || '').toUpperCase() === code);
+      const out = document.getElementById('statusResult');
+      if (!found) {
+        out.innerHTML = `<div class="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 font-bold">კოდი ვერ მოიძებნა</div>`;
+        return;
+      }
+      const isOk = found.status === 'Confirmed';
+      const schedule = [found.slotDate || found.date, found.slotTime || found.time].filter(Boolean).join(' • ') || '—';
+      out.innerHTML = `
+        <div class="p-3 rounded-xl bg-obsidian border ${isOk ? 'border-emerald-500/40' : 'border-amber-500/40'} space-y-1">
+          <div class="font-bold text-white">${found.code} • <span class="${isOk ? 'text-emerald-400' : 'text-amber-400'}">${found.status}</span></div>
+          <div class="text-zinc-300">${found.serviceTitle} ${found.model ? `(${found.model})` : ''}</div>
+          <div class="text-[11px] text-zinc-400">დღე/საათი: ${schedule}</div>
+        </div>
+      `;
+    }
+
+    (async () => {
+      await loadStateFromServer();
+      mountShell('booking');
+      initAnalyticsForPage('booking');
+      renderBookingPage();
+      enhanceUrgencyTimers();
+      setInterval(enhanceUrgencyTimers, 1000);
+    })();
+  </script>
+</body>
+</html>

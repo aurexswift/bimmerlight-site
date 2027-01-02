@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090B" />
+  <title>აქსესუარის დეტალები | Bimmer Light • BMW BL</title>
+  <meta name="description" content="BMW-ს ფარების აქსესუარის დეტალები და სწრაფი შეკვეთა — Bimmer Light • ისანი, თბილისი." />
+  <link rel="canonical" href="https://bimmerlight.ge/accessories-details.html" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            carbon: '#121216',
+            hairline: '#272730',
+            neon: '#FF1E2E',
+            neonDark: '#C81020'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'Inter', 'sans-serif'],
+            display: ['Inter', '"Noto Sans Georgian"', 'sans-serif']
+          },
+          boxShadow: {
+            'neon-sm': '0 0 16px rgba(255,30,46,0.24)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 30, 46, 0.055), transparent 36%),
+        radial-gradient(circle at 86% 6%, rgba(255, 30, 46, 0.04), transparent 32%);
+      color: #E4E4E7;
+      font-family: 'Noto Sans Georgian', Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .metal-card {
+      background: linear-gradient(165deg, rgba(22,22,28,0.95) 0%, rgba(13,13,17,0.98) 100%);
+      border: 1px solid #272730;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.36);
+    }
+
+    .metal-card-hover {
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .metal-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,30,46,0.45);
+    }
+
+    @keyframes secBreath {
+      0%, 100% { border-color: rgba(255,30,46,0.35); background: #0e0b0d; }
+      50% { border-color: rgba(255,30,46,0.72); background: #1a0c11; }
+    }
+
+    @keyframes tickSoft {
+      0% { transform: translateY(-1px) scale(1.08); color: #FF8A93; }
+      100% { transform: translateY(0) scale(1); color: inherit; }
+    }
+
+    @keyframes shimmerCalm {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(240%); }
+    }
+
+    .timer-box {
+      background: #0b0b0f;
+      border: 1px solid rgba(255,30,46,0.28);
+      border-radius: 0.6rem;
+      padding: 0.32rem 0.2rem;
+      text-align: center;
+    }
+
+    .timer-sec-pulse { animation: secBreath 1.4s ease-in-out infinite; }
+    .tick-pop { display: inline-block; animation: tickSoft 0.28s ease-out; }
+
+    .deal-bar {
+      border-radius: 0.95rem;
+      background: linear-gradient(180deg, rgba(26,11,15,0.78) 0%, #0b0b0f 100%);
+      border: 1px solid rgba(255,30,46,0.42);
+      padding: 0.65rem 0.72rem;
+    }
+
+    .urgency-track {
+      width: 100%;
+      height: 0.32rem;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.07);
+      overflow: hidden;
+    }
+
+    .urgency-fill {
+      position: relative;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #9E1320 0%, #E01E2E 70%, #F56470 100%);
+      transition: width 0.4s ease;
+      overflow: hidden;
+    }
+
+    .urgency-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      animation: shimmerCalm 3s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .timer-sec-pulse, .tick-pop, .urgency-fill::after { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 lg:py-10 space-y-6">
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between gap-2">
+      <a href="accessories.html" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-carbon hover:bg-white/10 border border-hairline text-xs font-bold text-zinc-200 transition">
+        <i class="fa-solid fa-arrow-left text-neon"></i> კატალოგი
+      </a>
+      <span class="px-2.5 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">
+        მარაგშია • ისანი
+      </span>
+    </div>
+
+    <!-- Compact Product + Order Grid -->
+    <section class="grid lg:grid-cols-12 gap-5 items-start">
+      <!-- Left: Compact Visual Card + Read-Only Gallery -->
+      <div class="lg:col-span-6 metal-card rounded-3xl overflow-hidden">
+        <div class="relative h-56 sm:h-64 bg-obsidian">
+          <img id="accPhoto" src="" alt="" class="w-full h-full object-cover" />
+          <span id="accDiscBadge" class="hidden absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-neon text-white text-xs font-black shadow-neon-sm"></span>
+          <span id="photoCounter" class="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-black/75 border border-white/10 text-[10px] font-display font-bold text-zinc-200">1/1</span>
+
+          <button type="button" id="prevPhotoBtn" onclick="stepPhoto(-1)" aria-label="წინა ფოტო" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/65 hover:bg-neon text-white items-center justify-center border border-white/15 transition">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+          <button type="button" id="nextPhotoBtn" onclick="stepPhoto(1)" aria-label="შემდეგი ფოტო" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/65 hover:bg-neon text-white items-center justify-center border border-white/15 transition">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-5 space-y-3">
+          <div id="photoThumbs" class="hidden items-center gap-2 overflow-x-auto pb-1"></div>
+
+          <div class="flex items-center justify-between gap-2">
+            <span id="accModel" class="text-[11px] font-bold text-neon uppercase tracking-wider">BMW</span>
+            <div class="flex items-baseline gap-2 font-display">
+              <span id="accOldPrice" class="hidden text-xs text-zinc-500 line-through"></span>
+              <span id="accFinalPrice" class="text-2xl font-black text-white">0 ₾</span>
+              <span id="accSaveBadge" class="hidden px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-sans font-bold"></span>
+            </div>
+          </div>
+
+          <h1 id="accTitle" class="text-xl sm:text-2xl font-black text-white leading-tight"></h1>
+          <p id="accDesc" class="text-xs sm:text-sm text-zinc-400 leading-snug line-clamp-3"></p>
+
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+            <div class="rounded-xl bg-obsidian/90 border border-hairline px-2 py-2">
+              <div class="text-xs font-black text-white">12 თვე</div>
+              <div class="text-[10px] text-zinc-400">გარანტია</div>
+            </div>
+            <div class="rounded-xl bg-obsidian/90 border border-hairline px-2 py-2">
+              <div class="text-xs font-black text-white">OEM Fit</div>
+              <div class="text-[10px] text-zinc-400">თავსებადი</div>
+            </div>
+            <div class="rounded-xl bg-obsidian/90 border border-hairline px-2 py-2">
+              <div class="text-xs font-black text-emerald-400">0 ₾</div>
+              <div class="text-[10px] text-zinc-400">ისანი გატანა</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Timer + Quick Checkout -->
+      <div class="lg:col-span-6 metal-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div id="detailTimer" data-timer-end="" class="deal-bar space-y-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="urgency-status font-bold text-white flex items-center gap-1.5">
+              <i class="fa-solid fa-bolt text-neon"></i> ფასი იზრდება
+            </span>
+            <span id="detailSlotsBadge" class="font-bold text-red-200">დარჩა 2 სლოტი</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <div class="timer-box"><div class="t-d font-display font-black text-xs text-white leading-none">00</div><div class="text-[9px] text-zinc-400">დღ</div></div>
+            <div class="timer-box"><div class="t-h font-display font-black text-xs text-white leading-none">00</div><div class="text-[9px] text-zinc-400">სთ</div></div>
+            <div class="timer-box"><div class="t-m font-display font-black text-xs text-white leading-none">00</div><div class="text-[9px] text-zinc-400">წთ</div></div>
+            <div class="timer-box timer-sec-pulse"><div class="t-s font-display font-black text-xs text-red-300 leading-none">00</div><div class="text-[9px] text-zinc-400">წმ</div></div>
+          </div>
+          <div class="urgency-track"><div class="t-bar urgency-fill" style="width:70%"></div></div>
+        </div>
+
+        <form onsubmit="submitOrder(event)" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <input id="ordName" required placeholder="სახელი" class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-3 py-2 text-sm text-white outline-none" />
+            <input id="ordPhone" required placeholder="5XX XX XX XX" class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-3 py-2 text-sm text-white outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-obsidian border border-hairline">
+            <button type="button" id="modeCourierBtn" onclick="setDeliveryMode('courier')" class="py-1.5 px-2 rounded-lg text-xs font-bold transition bg-neon text-white shadow-neon-sm whitespace-nowrap">
+              საკურიერო +<span id="courierFeeLabel">10</span>₾
+            </button>
+            <button type="button" id="modePickupBtn" onclick="setDeliveryMode('pickup')" class="py-1.5 px-2 rounded-lg text-xs font-bold transition text-zinc-300 hover:text-white whitespace-nowrap">
+              ისანი • 0₾
+            </button>
+          </div>
+          <input type="hidden" id="ordDeliveryMode" value="courier" />
+
+          <div id="ordAddressWrap">
+            <input id="ordAddress" required placeholder="მისამართი (თბილისი)" class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-3 py-2 text-sm text-white outline-none" />
+          </div>
+
+          <div class="flex items-center justify-between gap-3 rounded-xl bg-obsidian border border-hairline px-3.5 py-2.5">
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" onclick="stepQty(-1)" class="w-7 h-7 rounded-lg bg-carbon border border-hairline text-white font-bold">−</button>
+              <input id="ordQty" type="number" min="1" max="20" value="1" oninput="updateTotal()" class="w-10 bg-transparent text-center text-sm font-display font-black text-white outline-none" />
+              <button type="button" onclick="stepQty(1)" class="w-7 h-7 rounded-lg bg-carbon border border-hairline text-white font-bold">+</button>
+            </div>
+            <div class="text-right">
+              <div id="ordDeliverySummary" class="text-[10px] text-zinc-400">+10 ₾</div>
+              <div id="ordTotalDisplay" class="text-lg font-black text-neon font-display leading-none">0 ₾</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button type="submit" class="col-span-2 py-2.5 rounded-xl bg-neon hover:bg-neonDark text-white text-xs sm:text-sm font-black shadow-neon-sm transition">
+              შეკვეთა
+            </button>
+            <button type="button" onclick="orderViaWhatsApp()" class="py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-bold transition">
+              <i class="fa-brands fa-whatsapp"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Compact Related -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-black text-white uppercase tracking-wider">სხვა აქსესუარები</h2>
+        <a href="accessories.html" class="text-xs font-bold text-neon hover:underline">ყველა</a>
+      </div>
+      <div id="relatedGrid" class="grid sm:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    let currentAcc = null;
+    let unitPrice = 0;
+    let photos = [];
+    let photoIdx = 0;
+
+    const getCourierFee = () => {
+      const v = Number(state.settings?.courierFee);
+      return Number.isFinite(v) && v >= 0 ? v : 10;
+    };
+    const getDeliveryMode = () => document.getElementById('ordDeliveryMode')?.value || 'courier';
+
+    function collectPhotos(acc) {
+      const raw = [
+        ...(Array.isArray(acc?.photos) ? acc.photos : []),
+        ...(Array.isArray(acc?.gallery) ? acc.gallery : []),
+        acc?.photo,
+        state.settings?.heroAfter,
+        state.settings?.heroBefore
+      ];
+      const clean = [];
+      for (const item of raw) {
+        const s = typeof item === 'string' ? item.trim() : (item?.url || '').trim();
+        if (s && !clean.includes(s)) clean.push(s);
+      }
+      return clean.length ? clean : [''];
+    }
+
+    function renderGallery() {
+      photoIdx = Math.max(0, Math.min(photos.length - 1, photoIdx));
+      const mainImg = document.getElementById('accPhoto');
+      mainImg.src = photos[photoIdx] || '';
+      mainImg.alt = currentAcc?.title || '';
+      document.getElementById('photoCounter').textContent = `${photoIdx + 1}/${photos.length}`;
+
+      const hasMultiple = photos.length > 1;
+      document.getElementById('prevPhotoBtn').classList.toggle('hidden', !hasMultiple);
+      document.getElementById('prevPhotoBtn').classList.toggle('sm:flex', hasMultiple);
+      document.getElementById('nextPhotoBtn').classList.toggle('hidden', !hasMultiple);
+      document.getElementById('nextPhotoBtn').classList.toggle('sm:flex', hasMultiple);
+
+      const thumbs = document.getElementById('photoThumbs');
+      thumbs.classList.toggle('hidden', !hasMultiple);
+      thumbs.classList.toggle('flex', hasMultiple);
+      if (hasMultiple) {
+        thumbs.innerHTML = photos.map((src, i) => `
+          <button type="button" onclick="selectPhoto(${i})" class="w-12 h-12 rounded-lg overflow-hidden border shrink-0 transition ${i === photoIdx ? 'border-neon ring-1 ring-neon/60' : 'border-hairline opacity-65 hover:opacity-100'}">
+            <img src="${escapeAttr(src)}" alt="" class="w-full h-full object-cover" />
+          </button>
+        `).join('');
+      }
+    }
+
+    function selectPhoto(i) { photoIdx = i; renderGallery(); }
+    function stepPhoto(d) { photoIdx = (photoIdx + d + photos.length) % photos.length; renderGallery(); }
+
+    function setDeliveryMode(mode) {
+      const isCourier = mode !== 'pickup';
+      document.getElementById('ordDeliveryMode').value = isCourier ? 'courier' : 'pickup';
+
+      const cBtn = document.getElementById('modeCourierBtn');
+      const pBtn = document.getElementById('modePickupBtn');
+
+      cBtn.classList.toggle('bg-neon', isCourier); cBtn.classList.toggle('text-white', isCourier); cBtn.classList.toggle('shadow-neon-sm', isCourier);
+      cBtn.classList.toggle('text-zinc-300', !isCourier);
+      pBtn.classList.toggle('bg-neon', !isCourier); pBtn.classList.toggle('text-white', !isCourier); pBtn.classList.toggle('shadow-neon-sm', !isCourier);
+      pBtn.classList.toggle('text-zinc-300', isCourier);
+
+      document.getElementById('ordAddressWrap').classList.toggle('hidden', !isCourier);
+      document.getElementById('ordAddress').required = isCourier;
+      updateTotal();
+    }
+
+    function stepQty(d) {
+      const el = document.getElementById('ordQty');
+      el.value = String(Math.max(1, Math.min(20, (Number(el.value) || 1) + d)));
+      updateTotal();
+    }
+
+    function updateTotal() {
+      const qty = Math.max(1, Number(document.getElementById('ordQty').value) || 1);
+      const isCourier = getDeliveryMode() === 'courier';
+      const fee = isCourier ? getCourierFee() : 0;
+      const total = qty * unitPrice + fee;
+
+      const sum = document.getElementById('ordDeliverySummary');
+      sum.textContent = isCourier ? `საკურიერო +${fee} ₾` : 'ისანი • 0 ₾';
+      sum.className = isCourier ? 'text-[10px] text-zinc-400' : 'text-[10px] text-emerald-400 font-bold';
+      document.getElementById('ordTotalDisplay').textContent = `${total} ₾`;
+    }
+
+    function enhanceTimer() {
+      const el = document.getElementById('detailTimer');
+      if (!el) return;
+      const diff = Math.max(0, (el.dataset.timerEnd ? new Date(el.dataset.timerEnd).getTime() : Date.now() + 3 * 86400000) - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      const set = (sel, val, pop) => {
+        const n = el.querySelector(sel);
+        if (!n) return;
+        const next = String(val).padStart(2, '0');
+        if (n.textContent !== next) {
+          n.textContent = next;
+          if (pop) { n.classList.remove('tick-pop'); void n.offsetWidth; n.classList.add('tick-pop'); }
+        }
+      };
+      set('.t-d', d, false); set('.t-h', h, false); set('.t-m', m, false); set('.t-s', s, true);
+      el.querySelector('.urgency-status').textContent = diff <= 0 ? 'დასრულდა' : diff <= 6 * 3600000 ? 'ბოლო საათები' : 'ფასი იზრდება';
+      el.querySelector('.t-bar').style.width = `${Math.max(8, Math.min(100, (diff / (4 * 86400000)) * 100)).toFixed(1)}%`;
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (!currentAcc) return;
+      const qty = Math.max(1, Number(document.getElementById('ordQty').value) || 1);
+      const isCourier = getDeliveryMode() === 'courier';
+      const fee = isCourier ? getCourierFee() : 0;
+      const total = qty * unitPrice + fee;
+      const code = 'ACC-' + Math.floor(1000 + Math.random() * 9000);
+
+      state.bookings = state.bookings || [];
+      state.bookings.unshift({
+        id: 'ord_' + Date.now(),
+        code,
+        name: document.getElementById('ordName').value.trim(),
+        phone: document.getElementById('ordPhone').value.trim(),
+        model: currentAcc.model || 'BMW',
+        address: isCourier ? document.getElementById('ordAddress').value.trim() : 'ისანი (0 ₾)',
+        deliveryMode: isCourier ? 'courier' : 'pickup',
+        deliveryFee: fee,
+        serviceId: currentAcc.id,
+        serviceTitle: `${currentAcc.title} ×${qty} • ${isCourier ? `საკურიერო +${fee}₾` : 'ისანი 0₾'} • ${total}₾`,
+        status: 'Pending',
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      trackCta('აქსესუარის ყიდვა');
+      persistState();
+      if (typeof saveStateToServer === 'function') saveStateToServer().catch(() => {});
+      e.target.reset();
+      document.getElementById('ordQty').value = '1';
+      setDeliveryMode('courier');
+      showToast(`შეკვეთა #${code} მიღებულია!`);
+    }
+
+    function orderViaWhatsApp() {
+      if (!currentAcc) return;
+      const qty = Math.max(1, Number(document.getElementById('ordQty').value) || 1);
+      const isCourier = getDeliveryMode() === 'courier';
+      const fee = isCourier ? getCourierFee() : 0;
+      const total = qty * unitPrice + fee;
+      const addr = isCourier ? (document.getElementById('ordAddress').value.trim() || 'თბილისი') : 'ისანი (0 ₾)';
+      const phone = (state.settings?.phone || '995555000000').replace(/\D/g, '');
+      const msg = encodeURIComponent(`გამარჯობა, მინდა: ${currentAcc.title} (${currentAcc.model || 'BMW'}) ×${qty}, ${addr}, ჯამი: ${total} ₾`);
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank', 'noopener');
+    }
+
+    function renderRelated(list, activeId) {
+      document.getElementById('relatedGrid').innerHTML = list.filter(x => x.id !== activeId).slice(0, 3).map(a => {
+        const p = Number(a.price) || 0;
+        const d = Number(a.discountPercent) || 0;
+        const fp = typeof calcDiscounted === 'function' ? calcDiscounted(p, d) : p;
+        const thumb = collectPhotos(a)[0] || '';
+        return `
+          <a href="accessories-details.html?id=${encodeURIComponent(a.id)}" class="metal-card metal-card-hover rounded-2xl overflow-hidden flex items-center gap-3 p-2.5">
+            <img src="${escapeAttr(thumb)}" alt="${escapeAttr(a.title || '')}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold text-neon uppercase">${a.model || 'BMW'}</div>
+              <div class="text-xs font-black text-white truncate">${a.title || ''}</div>
+              <div class="text-sm font-black text-white font-display">${fp} ₾</div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    (async () => {
+      await loadStateFromServer();
+      mountShell('accessories');
+      initAnalyticsForPage('accessories');
+
+      const id = new URLSearchParams(location.search).get('id');
+      const list = Array.isArray(state.accessories) ? state.accessories : [];
+      currentAcc = list.find(x => String(x.id) === String(id)) || list[0] || {
+        id: 'default', title: 'აქსესუარი', model: 'BMW', price: 100, discountPercent: 0, desc: 'OEM თავსებადობის აქსესუარი.'
+      };
+
+      const price = Number(currentAcc.price) || 0;
+      const disc = Number(currentAcc.discountPercent) || 0;
+      unitPrice = typeof calcDiscounted === 'function' ? calcDiscounted(price, disc) : price;
+      const saved = Math.max(0, price - unitPrice);
+
+      document.title = `${currentAcc.title} | Bimmer Light`;
+      photos = collectPhotos(currentAcc);
+      photoIdx = 0;
+      renderGallery();
+
+      document.getElementById('accModel').textContent = currentAcc.model || 'BMW';
+      document.getElementById('accTitle').textContent = currentAcc.title || '';
+      document.getElementById('accDesc').textContent = currentAcc.desc || 'OEM თავსებადობის აქსესუარი.';
+      document.getElementById('accFinalPrice').textContent = `${unitPrice} ₾`;
+
+      if (saved > 0) {
+        document.getElementById('accOldPrice').textContent = `${price} ₾`;
+        document.getElementById('accOldPrice').classList.remove('hidden');
+        document.getElementById('accSaveBadge').textContent = `-${saved} ₾`;
+        document.getElementById('accSaveBadge').classList.remove('hidden');
+        document.getElementById('accDiscBadge').textContent = `-${disc}%`;
+        document.getElementById('accDiscBadge').classList.remove('hidden');
+      }
+
+      const slots = Number(state.settings?.slotsLeft ?? 2);
+      document.getElementById('detailSlotsBadge').textContent = slots <= 1 ? 'ბოლო 1 სლოტი' : `დარჩა ${slots} სლოტი`;
+      document.getElementById('courierFeeLabel').textContent = String(getCourierFee());
+      document.getElementById('detailTimer').dataset.timerEnd =
+        currentAcc.timerEnd || state.settings?.promoEnd || new Date(Date.now() + 3 * 86400000).toISOString();
+
+      setDeliveryMode('courier');
+      renderRelated(list, currentAcc.id);
+      enhanceTimer();
+      setInterval(enhanceTimer, 1000);
+    })();
+  </script>
+</body>
+</html>

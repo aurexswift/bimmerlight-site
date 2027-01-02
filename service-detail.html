@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090B" />
+  <title>სერვისის დეტალები | Bimmer Light • BMW BL</title>
+  <meta name="description" content="BMW-ს ფარების სერვისის დეტალური აღწერა, გარანტია და ფასი — Bimmer Light • ისანი, თბილისი." />
+  <link rel="canonical" href="https://bimmerlight.ge/service-detail.html" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            carbon: '#121216',
+            hairline: '#272730',
+            neon: '#FF1E2E',
+            neonDark: '#C81020'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'Inter', 'sans-serif'],
+            display: ['Inter', '"Noto Sans Georgian"', 'sans-serif']
+          },
+          boxShadow: {
+            'neon-sm': '0 0 18px rgba(255,30,46,0.28)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(255, 30, 46, 0.065), transparent 34%),
+        radial-gradient(circle at 86% 4%, rgba(255, 30, 46, 0.045), transparent 30%),
+        linear-gradient(45deg, rgba(255,255,255,0.014) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.014) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.014) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.014) 75%);
+      background-size: 100% 100%, 100% 100%, 16px 16px, 16px 16px, 16px 16px, 16px 16px;
+      color: #E4E4E7;
+      font-family: 'Noto Sans Georgian', Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .metal-card {
+      background: linear-gradient(160deg, rgba(22,22,28,0.95) 0%, rgba(14,14,18,0.98) 100%);
+      border: 1px solid #272730;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.42);
+    }
+
+    .metal-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .metal-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,30,46,0.52);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.55), 0 0 22px rgba(255,30,46,0.12);
+    }
+
+    .photo-vignette {
+      position: relative;
+      overflow: hidden;
+      background-color: #0d0d11;
+    }
+
+    .photo-vignette::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(9,9,11,0.18) 0%, rgba(9,9,11,0.04) 45%, rgba(9,9,11,0.88) 100%);
+      box-shadow: inset 20px 0 28px -14px rgba(9,9,11,0.75), inset -20px 0 28px -14px rgba(9,9,11,0.75);
+      z-index: 2;
+    }
+
+    @keyframes secPulse { 0%,100% { border-color: rgba(255,30,46,.42); background:#0e090c; } 50% { border-color:#FF1E2E; box-shadow: 0 0 16px rgba(255,30,46,.52); background:#1b0b10; } }
+    @keyframes tickPop { 0% { transform: scale(1.16); color:#FF6B75; } 100% { transform: scale(1); color: inherit; } }
+    @keyframes shimmerSweep { 0% { transform: translateX(-120%); } 100% { transform: translateX(240%); } }
+    @keyframes urgentBorder { 0%,100% { border-color: rgba(255,30,46,.34); } 50% { border-color: rgba(255,30,46,.85); } }
+
+    .timer-box { background:#0c0c10; border:1px solid rgba(255,30,46,.32); border-radius:.65rem; padding:.34rem .25rem; text-align:center; overflow:hidden; }
+    .timer-sec-pulse { animation: secPulse 1s ease-in-out infinite; }
+    .tick-pop { display:inline-block; animation: tickPop .32s cubic-bezier(.22,1,.36,1); }
+
+    .urgency-shell { border-radius:1.1rem; background: linear-gradient(155deg, rgba(255,30,46,.08), rgba(12,12,16,.94)); border:1px solid rgba(255,30,46,.34); padding:.8rem .9rem; animation: urgentBorder 2.4s ease-in-out infinite; }
+    .urgency-shell.is-critical { background: linear-gradient(155deg, rgba(255,30,46,.16), rgba(20,9,13,.96)); box-shadow: 0 0 24px rgba(255,30,46,.16); }
+    .urgency-track { width:100%; height:.42rem; border-radius:9999px; background: rgba(255,255,255,.07); overflow:hidden; }
+    .urgency-fill { position:relative; height:100%; border-radius:9999px; background: linear-gradient(90deg, #C81020 0%, #FF1E2E 65%, #FF6B75 100%); transition: width .45s ease; overflow:hidden; }
+    .urgency-fill::after { content:''; position:absolute; inset:0; width:45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent); animation: shimmerSweep 2.1s ease-in-out infinite; }
+
+    .carousel-viewport { overflow: hidden; touch-action: pan-y; }
+    .carousel-track { display: flex; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+    .carousel-slide { flex: 0 0 100%; padding: 0 0.375rem; }
+    @media (min-width: 640px) { .carousel-slide { flex: 0 0 50%; } }
+    @media (min-width: 1024px) { .carousel-slide { flex: 0 0 33.3333%; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .timer-sec-pulse, .tick-pop, .urgency-fill::after, .urgency-shell { animation: none !important; }
+      .carousel-track { transition: none !important; }
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #272730; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF1E2E; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 lg:py-12 space-y-9">
+    <div class="flex items-center justify-between gap-3">
+      <a href="services.html" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-red-300 hover:text-neon transition">
+        <i class="fa-solid fa-arrow-left text-xs"></i> სერვისებზე დაბრუნება
+      </a>
+      <span class="text-[11px] text-zinc-400">Bimmer Light • ისანი</span>
+    </div>
+
+    <div id="detailCard" class="metal-card rounded-3xl overflow-hidden grid md:grid-cols-2"></div>
+
+    <section class="grid sm:grid-cols-3 gap-3.5">
+      <div class="metal-card rounded-2xl p-4 flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-neon/15 border border-neon/35 text-neon flex items-center justify-center shrink-0"><i class="fa-solid fa-eye text-sm"></i></div>
+        <div>
+          <div class="text-xs font-black text-white">ზუსტი Cut-Off ხაზი</div>
+          <p class="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">არ აბრმავებს შემხვედრ მძღოლს და მაქსიმალურად ანათებს გზას.</p>
+        </div>
+      </div>
+      <div class="metal-card rounded-2xl p-4 flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-halved text-sm"></i></div>
+        <div>
+          <div class="text-xs font-black text-white">100% ჰერმეტიზაცია</div>
+          <p class="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">დაცულია დაორთქვლისგან და წვიმის/სამრეცხაოს წნევისგან.</p>
+        </div>
+      </div>
+      <div class="metal-card rounded-2xl p-4 flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-award text-sm"></i></div>
+        <div>
+          <div class="text-xs font-black text-white">წერილობითი გარანტია</div>
+          <p class="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">ოფიციალური პირობები და სრული მხარდაჭერა ისანში.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="relatedCarouselWrap" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="text-neon text-xs font-bold uppercase tracking-wider">კარუსელი • კომბინაცია</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">სხვა სერვისებიც დაგაინტერესებს</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="relPrevBtn" aria-label="წინა სერვისი" class="w-10 h-10 rounded-xl metal-card metal-card-hover flex items-center justify-center text-white">
+            <i class="fa-solid fa-chevron-left text-xs text-neon"></i>
+          </button>
+          <button type="button" id="relNextBtn" aria-label="შემდეგი სერვისი" class="w-10 h-10 rounded-xl metal-card metal-card-hover flex items-center justify-center text-white">
+            <i class="fa-solid fa-chevron-right text-xs text-neon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="carousel-viewport -mx-1.5">
+        <div id="relatedServicesTrack" class="carousel-track"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <div id="relatedDots" class="flex items-center gap-1.5"></div>
+        <a href="services.html" class="text-xs font-bold text-zinc-400 hover:text-white transition">ყველა სერვისი →</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    let slideIndex = 0;
+    let paused = false;
+    let relatedCount = 0;
+    let carouselInitialized = false;
+
+    const track = document.getElementById('relatedServicesTrack');
+    const dotsWrap = document.getElementById('relatedDots');
+    const wrap = document.getElementById('relatedCarouselWrap');
+
+    function getPhotoSrc(url) {
+      return url && String(url).trim() ? String(url).trim() : (state.settings?.heroAfter || state.settings?.heroBefore || '');
+    }
+
+    const perView = () => (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
+    const maxIndex = () => Math.max(0, relatedCount - perView());
+
+    function renderDots() {
+      const count = maxIndex() + 1;
+      dotsWrap.innerHTML = Array.from({ length: count }, (_, i) => `
+        <button type="button" onclick="goSlide(${i})" aria-label="სლაიდი ${i + 1}" class="h-2 rounded-full transition-all ${i === slideIndex ? 'w-6 bg-neon' : 'w-2 bg-zinc-700 hover:bg-zinc-500'}"></button>
+      `).join('');
+    }
+
+    function goSlide(idx) {
+      const max = maxIndex();
+      slideIndex = idx < 0 ? max : idx > max ? 0 : idx;
+      const step = 100 / perView();
+      track.style.transform = `translate3d(-${slideIndex * step}%, 0, 0)`;
+      renderDots();
+    }
+
+    function initCarouselEvents() {
+      if (carouselInitialized) return;
+      carouselInitialized = true;
+
+      document.getElementById('relPrevBtn').addEventListener('click', () => goSlide(slideIndex - 1));
+      document.getElementById('relNextBtn').addEventListener('click', () => goSlide(slideIndex + 1));
+      wrap.addEventListener('mouseenter', () => { paused = true; });
+      wrap.addEventListener('mouseleave', () => { paused = false; });
+      window.addEventListener('resize', () => goSlide(Math.min(slideIndex, maxIndex())));
+
+      let dragStartX = null;
+      track.addEventListener('pointerdown', e => { dragStartX = e.clientX; paused = true; });
+      window.addEventListener('pointerup', e => {
+        if (dragStartX === null) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 40) goSlide(dx < 0 ? slideIndex + 1 : slideIndex - 1);
+        dragStartX = null;
+        paused = false;
+      });
+
+      setInterval(() => { if (!paused && maxIndex() > 0) goSlide(slideIndex + 1); }, 4200);
+    }
+
+    function enhanceUrgencyTimers() {
+      const now = Date.now();
+      document.querySelectorAll('[data-timer-end]').forEach(el => {
+        const endMs = new Date(el.dataset.timerEnd).getTime();
+        const diff = Math.max(0, (Number.isFinite(endMs) ? endMs : now + 24 * 3600 * 1000) - now);
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        const setDigit = (sel, val, anim) => {
+          const n = el.querySelector(sel);
+          if (!n) return;
+          const next = String(val).padStart(2, '0');
+          if (n.textContent !== next) {
+            n.textContent = next;
+            if (anim) { n.classList.remove('tick-pop'); void n.offsetWidth; n.classList.add('tick-pop'); }
+          }
+        };
+        setDigit('.t-d', d, false);
+        setDigit('.t-h', h, false);
+        setDigit('.t-m', m, false);
+        setDigit('.t-s', s, true);
+        const shell = el.closest('.urgency-shell') || el;
+        const statusEl = el.querySelector('.urgency-status');
+        const isCritical = diff > 0 && diff <= 6 * 3600 * 1000;
+        shell.classList.toggle('is-critical', isCritical);
+        if (statusEl) statusEl.textContent = diff <= 0 ? 'აქცია დასრულდა' : isCritical ? 'სულ რამდენიმე საათი დარჩა!' : 'ფასდაკლების ფანჯარა იხურება';
+        const bar = el.querySelector('.t-bar');
+        if (bar) bar.style.width = `${Math.max(8, Math.min(100, (diff / (4 * 86400000)) * 100)).toFixed(1)}%`;
+      });
+    }
+
+    function renderServiceDetailPage() {
+      const servicesList = Array.isArray(state.services) ? state.services : [];
+      const id = new URLSearchParams(location.search).get('id') || 's1';
+      const srv = servicesList.find(s => s.id === id) || servicesList[0] || {};
+      const discountPct = Number(srv.discountPercent) || 0;
+      const fp = calcDiscounted(srv.price, discountPct);
+      const hasDiscount = discountPct > 0 && fp < srv.price;
+      const endIso = state.settings?.promoEnd || srv.timerEnd || new Date(Date.now() + 36 * 3600 * 1000).toISOString();
+
+      document.getElementById('detailCard').innerHTML = `
+        <div class="photo-vignette h-56 sm:h-72 md:h-full md:min-h-[460px] relative">
+          <img
+            src="${escapeAttr(getPhotoSrc(srv.photo))}"
+            alt="${escapeAttr(srv.title || 'სერვისი')}"
+            class="w-full h-full object-cover object-center"
+            onerror="handleImgError(this,'${escapeAttr(srv.category || 'BMW BL')}')"
+          />
+          ${hasDiscount ? `<span class="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-xl bg-neon text-white text-xs font-black shadow-neon-sm">-${discountPct}% აქცია</span>` : ''}
+        </div>
+        <div class="p-5 sm:p-8 space-y-4 flex flex-col justify-between">
+          <div class="space-y-3.5">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-neon/15 border border-neon/35 text-red-300">${srv.category || 'BMW BL'}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-hairline text-zinc-300"><i class="fa-regular fa-clock text-neon mr-1"></i>${srv.duration || ''}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-hairline text-zinc-300"><i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>${srv.warranty || ''}</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black text-white leading-tight">${srv.title || ''}</h1>
+            <p class="text-sm text-zinc-400 leading-relaxed">${srv.desc || ''}</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-200">
+              ${(srv.includes || []).map(i => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-neon mt-1 text-xs shrink-0"></i><span>${i}</span></li>`).join('')}
+            </ul>
+            <div id="detailOfferTimer" data-timer-end="${escapeAttr(endIso)}" class="urgency-shell space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-fire-flame-curved text-neon animate-pulse"></i><span class="urgency-status">ფასდაკლების ფანჯარა იხურება</span></span>
+                <span class="text-red-300 font-bold">დარჩა ${Number(state.settings?.slotsLeft ?? 2)} სლოტი</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                <div class="timer-box"><div class="t-d font-display font-black text-sm text-white leading-none">00</div><div class="text-[9px] text-zinc-400 mt-0.5">დღ</div></div>
+                <div class="timer-box"><div class="t-h font-display font-black text-sm text-white leading-none">00</div><div class="text-[9px] text-zinc-400 mt-0.5">სთ</div></div>
+                <div class="timer-box"><div class="t-m font-display font-black text-sm text-white leading-none">00</div><div class="text-[9px] text-zinc-400 mt-0.5">წთ</div></div>
+                <div class="timer-box timer-sec-pulse"><div class="t-s font-display font-black text-sm text-neon leading-none">00</div><div class="text-[9px] text-red-300 mt-0.5">წმ</div></div>
+              </div>
+              <div class="urgency-track"><div class="t-bar urgency-fill" style="width: 66%"></div></div>
+            </div>
+          </div>
+          <div class="pt-3.5 border-t border-hairline/70 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              ${hasDiscount ? `<div class="text-xs text-zinc-500 line-through font-display">${srv.price} ₾</div>` : ''}
+              <div class="text-3xl font-black text-white font-display">${fp} <span class="text-neon text-lg">₾</span></div>
+            </div>
+            <a href="booking.html?service=${encodeURIComponent(srv.id || 's1')}" onclick="trackCta('Detail დაჯავშნა')" class="px-6 py-3.5 rounded-2xl bg-neon hover:bg-neonDark text-white font-bold text-sm shadow-neon-sm transition inline-flex items-center gap-2">
+              <i class="fa-solid fa-calendar-check"></i> ამ სერვისის დაჯავშნა
+            </a>
+          </div>
+        </div>
+      `;
+
+      const related = servicesList.filter(item => item.id !== srv.id);
+      relatedCount = related.length;
+
+      track.innerHTML = related.map(item => {
+        const disc = Number(item.discountPercent) || 0;
+        const finalPrice = calcDiscounted(item.price, disc);
+        const itemDiscounted = disc > 0 && finalPrice < item.price;
+        const itemEnd = state.settings?.promoEnd || item.timerEnd || new Date(Date.now() + 28 * 3600 * 1000).toISOString();
+        return `
+          <div class="carousel-slide">
+            <article class="metal-card metal-card-hover rounded-2xl overflow-hidden h-full flex flex-col">
+              <div class="photo-vignette h-40 relative">
+                <img src="${escapeAttr(getPhotoSrc(item.photo))}" alt="${escapeAttr(item.title || '')}" class="w-full h-full object-cover object-center" onerror="handleImgError(this,'${escapeAttr(item.category || 'BMW BL')}')" />
+                ${itemDiscounted ? `<span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 rounded-lg bg-neon text-white text-[10px] font-black shadow-neon-sm">-${disc}%</span>` : ''}
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3.5">
+                <div class="space-y-1.5">
+                  <div class="text-[10px] font-bold text-neon uppercase tracking-wider">${item.category || 'BMW BL'} • ${item.duration || ''}</div>
+                  <h3 class="text-sm font-black text-white leading-snug">${item.title || ''}</h3>
+                  <p class="text-xs text-zinc-400 line-clamp-2">${item.desc || ''}</p>
+                </div>
+                <div data-timer-end="${escapeAttr(itemEnd)}" class="urgency-shell !p-2 !rounded-xl space-y-1.5">
+                  <div class="flex items-center justify-between text-[10px]">
+                    <span class="urgency-status font-bold text-zinc-200">აქცია</span>
+                    <span class="font-display text-neon font-bold"><span class="t-h">00</span>:<span class="t-m">00</span>:<span class="t-s timer-sec-pulse px-1 rounded">00</span></span>
+                  </div>
+                  <div class="urgency-track !h-1.5"><div class="t-bar urgency-fill" style="width:60%"></div></div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-hairline/60">
+                  <div>
+                    ${itemDiscounted ? `<span class="text-[11px] text-zinc-500 line-through mr-1.5 font-display">${item.price} ₾</span>` : ''}
+                    <span class="text-base font-black text-white font-display">${finalPrice} ₾</span>
+                  </div>
+                  <a href="service-detail.html?id=${encodeURIComponent(item.id)}" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-neon text-white text-xs font-bold border border-hairline hover:border-neon transition">დეტალურად</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join('');
+
+      slideIndex = 0;
+      goSlide(0);
+    }
+
+    (async () => {
+      await loadStateFromServer();
+      mountShell('service_detail');
+      initAnalyticsForPage('service_detail');
+      renderServiceDetailPage();
+      initCarouselEvents();
+      enhanceUrgencyTimers();
+      setInterval(enhanceUrgencyTimers, 1000);
+    })();
+  </script>
+</body>
+</html>

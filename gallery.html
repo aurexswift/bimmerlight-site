@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090B" />
+  <title>ნამუშევრები | Bimmer Light • BMW BL</title>
+  <meta name="description" content="BMW-ს ფარების აღდგენის, Bi-LED და Angel Eyes ნამუშევრების გალერეა — Bimmer Light • ისანი, თბილისი." />
+  <link rel="canonical" href="https://bimmerlight.ge/gallery.html" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            carbon: '#121216',
+            hairline: '#272730',
+            neon: '#FF1E2E',
+            neonDark: '#C81020'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'Inter', 'sans-serif'],
+            display: ['Inter', '"Noto Sans Georgian"', 'sans-serif']
+          },
+          boxShadow: {
+            'neon-sm': '0 0 18px rgba(255,30,46,0.28)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(255, 30, 46, 0.065), transparent 34%),
+        radial-gradient(circle at 86% 4%, rgba(255, 30, 46, 0.045), transparent 30%),
+        linear-gradient(45deg, rgba(255,255,255,0.014) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.014) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.014) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.014) 75%);
+      background-size: 100% 100%, 100% 100%, 16px 16px, 16px 16px, 16px 16px, 16px 16px;
+      color: #E4E4E7;
+      font-family: 'Noto Sans Georgian', Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .metal-card {
+      background: linear-gradient(160deg, rgba(22,22,28,0.95) 0%, rgba(14,14,18,0.98) 100%);
+      border: 1px solid #272730;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.42);
+    }
+
+    .metal-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .metal-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,30,46,0.52);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.55), 0 0 22px rgba(255,30,46,0.12);
+    }
+
+    .photo-vignette {
+      position: relative;
+      overflow: hidden;
+      background-color: #0d0d11;
+    }
+
+    .photo-vignette::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow:
+        inset 26px 0 32px -12px rgba(9,9,11,0.82),
+        inset -26px 0 32px -12px rgba(9,9,11,0.82),
+        inset 0 -36px 38px -10px rgba(9,9,11,0.88),
+        inset 0 16px 24px -12px rgba(9,9,11,0.55);
+      z-index: 2;
+    }
+
+    .ba-container {
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+      cursor: ew-resize;
+      user-select: none;
+    }
+
+    .ba-after {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #FF1E2E;
+      box-shadow: 0 0 14px rgba(255,30,46,0.75);
+      z-index: 4;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: #FF1E2E;
+      border: 3px solid #09090B;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(255,30,46,0.5);
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(240%); }
+    }
+
+    .urgency-strip {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.15rem;
+      background: linear-gradient(155deg, rgba(255,30,46,0.08), rgba(12,12,16,0.94));
+      border: 1px solid rgba(255,30,46,0.32);
+    }
+
+    .urgency-strip::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      animation: shimmerSweep 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .urgency-strip::after { animation: none !important; }
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #272730; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF1E2E; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 lg:py-14 space-y-8">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/10 border border-neon/30 text-red-300 text-xs font-bold">
+          <i class="fa-solid fa-images text-neon"></i>
+          Before / After პორტფოლიო
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">ნამუშევრების გალერეა</h1>
+        <p class="text-sm text-zinc-400">
+          გაასრიალე სლაიდერი ბარათზე სხვაობის სანახავად ან გახსენი პროექტი სრულ ეკრანზე.
+        </p>
+      </div>
+      <a href="booking.html" onclick="trackCta('Gallery დაჯავშნა')" class="px-5 py-3 rounded-2xl bg-neon hover:bg-neonDark text-white text-xs sm:text-sm font-bold shadow-neon-sm transition inline-flex items-center gap-2 w-fit">
+        <i class="fa-solid fa-bolt"></i> მსგავსი შედეგის დაჯავშნა
+      </a>
+    </div>
+
+    <!-- Subtle Urgency Banner -->
+    <div class="urgency-strip px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <span class="text-zinc-200 font-semibold flex items-center gap-2">
+        <i class="fa-solid fa-fire-flame-curved text-neon animate-pulse"></i>
+        კვირის ფასდაკლებული სლოტები მალე ივსება — დააფიქსირე ადგილი წინასწარ.
+      </span>
+      <a href="services.html" class="text-red-300 hover:text-neon font-bold transition">ფასები & კალკულატორი →</a>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div id="galleryGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <!-- Fullscreen Comparison Modal -->
+  <div id="galleryModal" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="if (event.target === this) closeGalleryModal()">
+    <div class="metal-card rounded-3xl max-w-3xl w-full p-5 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <span id="modalTag" class="text-[10px] font-bold text-neon uppercase"></span>
+          <h2 id="modalTitle" class="text-lg font-black text-white"></h2>
+        </div>
+        <button type="button" onclick="closeGalleryModal()" aria-label="დახურვა" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modalBaSlider" class="ba-container photo-vignette rounded-2xl aspect-[16/10] w-full">
+        <img id="modalBeforeImg" src="" alt="მანამდე" class="w-full h-full object-cover opacity-80 grayscale-[35%] brightness-75" onerror="handleImgError(this,'BEFORE')" />
+        <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/75 border border-white/10 text-[10px] font-bold text-zinc-300">Before</span>
+        <div id="modalBaAfter" class="ba-after">
+          <img id="modalAfterImg" src="" alt="შემდეგ" class="h-full max-w-none object-cover" onerror="handleImgError(this,'AFTER')" />
+        </div>
+        <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-neon/90 text-[10px] font-bold text-white">After</span>
+        <div id="modalBaHandle" class="ba-handle">
+          <div class="ba-knob"><i class="fa-solid fa-left-right text-xs"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    let galleryItems = [];
+
+    function renderGalleryPage() {
+      galleryItems = Array.isArray(state.gallery) ? state.gallery : [];
+
+      document.getElementById('galleryGrid').innerHTML = galleryItems.map((g, idx) => `
+        <article class="metal-card metal-card-hover rounded-2xl overflow-hidden flex flex-col">
+          <div id="cardBa_${idx}" class="ba-container photo-vignette aspect-[16/10] w-full">
+            <img
+              src="${escapeAttr(g.before || '')}"
+              alt="${escapeAttr(g.title || 'მანამდე')}"
+              class="w-full h-full object-cover opacity-80 grayscale-[35%] brightness-75"
+              onerror="handleImgError(this,'BEFORE')"
+            />
+            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/75 border border-white/10 text-[10px] font-bold text-zinc-300">Before</span>
+            <div id="cardBaAfter_${idx}" class="ba-after">
+              <img
+                id="cardBaAfterImg_${idx}"
+                src="${escapeAttr(g.after || g.before || '')}"
+                alt="${escapeAttr(g.title || 'შემდეგ')}"
+                class="h-full max-w-none object-cover"
+                onerror="handleImgError(this,'AFTER')"
+              />
+            </div>
+            <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-neon/90 text-[10px] font-bold text-white">After</span>
+            <div id="cardBaHandle_${idx}" class="ba-handle">
+              <div class="ba-knob"><i class="fa-solid fa-left-right text-xs"></i></div>
+            </div>
+          </div>
+
+          <div class="p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold text-neon uppercase tracking-wider">${g.tag || 'BMW BL'}</div>
+              <h2 class="text-sm font-black text-white mt-0.5 truncate">${g.title || 'პროექტი'}</h2>
+            </div>
+            <button
+              type="button"
+              onclick="openGalleryModal('${g.id}')"
+              class="shrink-0 px-3 py-2 rounded-xl bg-white/5 hover:bg-neon/20 border border-hairline hover:border-neon/50 text-xs font-bold text-zinc-100 transition"
+            >
+              <i class="fa-solid fa-expand text-neon mr-1"></i> დიდი ხედი
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      galleryItems.forEach((_, idx) => {
+        initBaSlider(`cardBa_${idx}`, `cardBaAfter_${idx}`, `cardBaHandle_${idx}`, `cardBaAfterImg_${idx}`);
+      });
+    }
+
+    function openGalleryModal(id) {
+      const item = galleryItems.find(g => g.id === id);
+      if (!item) return;
+      trackCta('Gallery მოდალი');
+      document.getElementById('modalTag').textContent = item.tag || 'BMW BL';
+      document.getElementById('modalTitle').textContent = item.title || 'პროექტი';
+
+      const mb = document.getElementById('modalBeforeImg');
+      const ma = document.getElementById('modalAfterImg');
+      delete mb.dataset.fallbackDone;
+      delete ma.dataset.fallbackDone;
+      mb.src = item.before || '';
+      ma.src = item.after || item.before || '';
+
+      document.getElementById('galleryModal').classList.remove('hidden');
+      setTimeout(() => initBaSlider('modalBaSlider', 'modalBaAfter', 'modalBaHandle', 'modalAfterImg'), 50);
+    }
+
+    function closeGalleryModal() {
+      document.getElementById('galleryModal').classList.add('hidden');
+    }
+
+    (async () => {
+      await loadStateFromServer();
+      mountShell('gallery');
+      initAnalyticsForPage('gallery');
+      renderGalleryPage();
+    })();
+  </script>
+</body>
+</html>

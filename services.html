@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090B" />
+  <title>სერვისები | Bimmer Light • BMW BL</title>
+  <meta name="description" content="BMW-ს ფარების სერვისები, ფასები და კალკულატორი — Bimmer Light • ისანი, თბილისი." />
+  <link rel="canonical" href="https://bimmerlight.ge/services.html" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            carbon: '#121216',
+            hairline: '#272730',
+            neon: '#FF1E2E',
+            neonDark: '#C81020'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'Inter', 'sans-serif'],
+            display: ['Inter', '"Noto Sans Georgian"', 'sans-serif']
+          },
+          boxShadow: {
+            'neon-sm': '0 0 18px rgba(255,30,46,0.28)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(255, 30, 46, 0.065), transparent 34%),
+        radial-gradient(circle at 86% 4%, rgba(255, 30, 46, 0.045), transparent 30%),
+        linear-gradient(45deg, rgba(255,255,255,0.014) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.014) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.014) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.014) 75%);
+      background-size: 100% 100%, 100% 100%, 16px 16px, 16px 16px, 16px 16px, 16px 16px;
+      color: #E4E4E7;
+      font-family: 'Noto Sans Georgian', Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .metal-card {
+      background: linear-gradient(160deg, rgba(22,22,28,0.95) 0%, rgba(14,14,18,0.98) 100%);
+      border: 1px solid #272730;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.42);
+    }
+
+    .metal-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .metal-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,30,46,0.52);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.55), 0 0 22px rgba(255,30,46,0.12);
+    }
+
+    .photo-vignette {
+      position: relative;
+      overflow: hidden;
+      background-color: #0d0d11;
+    }
+
+    .photo-vignette::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(9,9,11,0.14) 0%, rgba(9,9,11,0.04) 50%, rgba(9,9,11,0.84) 100%);
+      z-index: 2;
+    }
+
+    /* Clean horizontal filter rail */
+    .filter-rail {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .filter-rail::-webkit-scrollbar { display: none; }
+
+    /* ==================== URGENCY TIMER EFFECTS ==================== */
+    @keyframes secPulse {
+      0%, 100% { border-color: rgba(255,30,46,.42); background: #0e090c; }
+      50% { border-color: #FF1E2E; box-shadow: 0 0 16px rgba(255,30,46,.52); background: #1b0b10; }
+    }
+
+    @keyframes tickPop {
+      0% { transform: scale(1.16); color: #FF6B75; }
+      100% { transform: scale(1); color: inherit; }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(240%); }
+    }
+
+    @keyframes urgentBorder {
+      0%, 100% { border-color: rgba(255,30,46,.34); }
+      50% { border-color: rgba(255,30,46,.85); }
+    }
+
+    .timer-box {
+      position: relative;
+      background: #0c0c10;
+      border: 1px solid rgba(255,30,46,.32);
+      border-radius: .65rem;
+      padding: .34rem .25rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .timer-sec-pulse { animation: secPulse 1s ease-in-out infinite; }
+    .tick-pop { display: inline-block; animation: tickPop .32s cubic-bezier(.22,1,.36,1); }
+
+    .urgency-shell {
+      border-radius: 1.15rem;
+      background: linear-gradient(155deg, rgba(255,30,46,.08), rgba(12,12,16,.94));
+      border: 1px solid rgba(255,30,46,.34);
+      padding: .85rem .95rem;
+      animation: urgentBorder 2.4s ease-in-out infinite;
+    }
+
+    .urgency-shell.is-critical {
+      background: linear-gradient(155deg, rgba(255,30,46,.16), rgba(20,9,13,.96));
+      box-shadow: 0 0 24px rgba(255,30,46,.16);
+    }
+
+    .urgency-track {
+      width: 100%;
+      height: .45rem;
+      border-radius: 9999px;
+      background: rgba(255,255,255,.07);
+      overflow: hidden;
+    }
+
+    .urgency-fill {
+      position: relative;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #C81020 0%, #FF1E2E 65%, #FF6B75 100%);
+      transition: width .45s ease;
+      overflow: hidden;
+    }
+
+    .urgency-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+      animation: shimmerSweep 2.1s ease-in-out infinite;
+    }
+
+    .addon-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: 1rem;
+      background: #0d0d12;
+      border: 1px solid #272730;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .addon-card:has(input:checked) {
+      border-color: rgba(255, 30, 46, 0.75);
+      background: linear-gradient(150deg, rgba(255, 30, 46, 0.14), rgba(14, 14, 18, 0.96));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .timer-sec-pulse, .tick-pop, .urgency-fill::after, .urgency-shell { animation: none !important; }
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #272730; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF1E2E; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8 pb-24 lg:py-14 space-y-7">
+    <!-- Header + Clean Filter Rail -->
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/10 border border-neon/30 text-red-300 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-neon animate-pulse"></span>
+          პაკეტები & კალკულატორი • ისანი
+        </div>
+        <a href="#priceCalcSection" class="text-xs font-bold text-red-300 hover:text-neon transition">კალკულატორზე გადასვლა ↓</a>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">სერვისები და ფასები</h1>
+
+      <div id="catFilters" class="filter-rail" role="tablist" aria-label="სერვისების კატეგორიები"></div>
+    </div>
+
+    <!-- Urgency Offer Strip -->
+    <div id="servicesOfferTimer" data-timer-end="" class="urgency-shell space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-bold text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-fire-flame-curved text-neon animate-pulse"></i>
+          <span class="urgency-status">ფასდაკლების ფანჯარა იხურება</span>
+        </span>
+        <span id="servicesSlotsBadge" class="px-2 py-0.5 rounded-md bg-neon/15 border border-neon/35 text-red-300 text-[10px] font-bold">
+          დარჩა 2 სლოტი კვირაში
+        </span>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <div class="timer-box"><div class="t-d font-display font-black text-base text-white leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">დღ</div></div>
+        <div class="timer-box"><div class="t-h font-display font-black text-base text-white leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">სთ</div></div>
+        <div class="timer-box"><div class="t-m font-display font-black text-base text-white leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">წთ</div></div>
+        <div class="timer-box timer-sec-pulse"><div class="t-s font-display font-black text-base text-neon leading-none">00</div><div class="text-[10px] text-red-300 mt-0.5">წმ</div></div>
+      </div>
+      <div class="urgency-track"><div class="t-bar urgency-fill" style="width:68%"></div></div>
+    </div>
+
+    <!-- Services Grid -->
+    <div id="servicesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <!-- Price Calculator -->
+    <section id="priceCalcSection" class="metal-card rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-neon text-xs font-bold uppercase tracking-wider">სწრაფი დათვლა</span>
+          <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">ფასების კალკულატორი</h2>
+        </div>
+        <span id="calcSavingsBadge" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300"></span>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="calcService" class="block text-xs text-zinc-400 mb-1.5">სერვისი</label>
+          <select id="calcService" onchange="updateCalc()" class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-4 py-3 text-sm text-white outline-none transition"></select>
+        </div>
+        <div>
+          <label for="calcSeries" class="block text-xs text-zinc-400 mb-1.5">BMW სერია</label>
+          <select id="calcSeries" onchange="updateCalc()" class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+            <option value="1">E სერია (E60, E90, E92)</option>
+            <option value="1.15">F სერია (F10, F30, F32)</option>
+            <option value="1.3">G სერია (G20, G30)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3">
+        <label class="addon-card">
+          <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-zinc-100">
+            <input type="checkbox" id="optCeramic" onchange="updateCalc()" class="accent-[#FF1E2E] w-4 h-4 rounded" />
+            <span>კერამიკული დაცვა</span>
+          </span>
+          <span class="font-display text-xs font-black text-red-300">+80 ₾</span>
+        </label>
+        <label class="addon-card">
+          <span class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-zinc-100">
+            <input type="checkbox" id="optBlackout" onchange="updateCalc()" class="accent-[#FF1E2E] w-4 h-4 rounded" />
+            <span>შიდა Blackout შეღებვა</span>
+          </span>
+          <span class="font-display text-xs font-black text-red-300">+90 ₾</span>
+        </label>
+      </div>
+
+      <div class="rounded-2xl bg-obsidian border border-hairline p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-0.5">
+          <div class="text-[11px] text-zinc-400">სავარაუდო ჯამი</div>
+          <div class="flex items-baseline gap-3">
+            <span class="font-display font-black text-3xl text-neon" id="calcTotal">0 ₾</span>
+            <span id="calcOldPrice" class="text-sm text-zinc-500 line-through font-display"></span>
+          </div>
+        </div>
+        <a id="calcBookLink" href="booking.html" onclick="trackCta('Calc დაჯავშნა')" class="px-6 py-3 rounded-xl bg-neon hover:bg-neonDark text-white text-sm font-bold shadow-neon-sm transition inline-flex items-center gap-2">
+          <i class="fa-solid fa-calendar-check"></i> დაჯავშნა
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script>
+    let servicesList = [];
+    let activeCat = 'ყველა';
+    let cats = ['ყველა'];
+
+    function renderCats() {
+      document.getElementById('catFilters').innerHTML = cats.map(c => `
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${activeCat === c}"
+          onclick="activeCat='${escapeAttr(c)}';renderCats();renderGrid();"
+          class="whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition ${
+            activeCat === c
+              ? 'bg-neon text-white shadow-neon-sm'
+              : 'bg-carbon border border-hairline text-zinc-300 hover:border-neon/50'
+          }"
+        >${c}</button>
+      `).join('');
+    }
+
+    function renderGrid() {
+      const list = activeCat === 'ყველა'
+        ? servicesList
+        : servicesList.filter(s => s.category === activeCat);
+      document.getElementById('servicesGrid').innerHTML = list.map(renderServiceCard).join('');
+      if (typeof tickAllTimers === 'function') tickAllTimers();
+      enhanceUrgencyTimers();
+    }
+
+    function updateCalc() {
+      const sel = document.getElementById('calcService');
+      const srv = servicesList.find(s => s.id === sel.value) || servicesList[0] || { id: 's1', price: 0, discountPercent: 0 };
+      const mult = Number(document.getElementById('calcSeries').value) || 1;
+      const extras = (document.getElementById('optCeramic')?.checked ? 80 : 0)
+        + (document.getElementById('optBlackout')?.checked ? 90 : 0);
+
+      const baseDiscounted = Math.round(calcDiscounted(srv.price, srv.discountPercent) * mult);
+      const baseOriginal = Math.round((Number(srv.price) || 0) * mult);
+      const tot = baseDiscounted + extras;
+      const origTot = baseOriginal + extras;
+
+      document.getElementById('calcTotal').textContent = `${tot} ₾`;
+      const oldEl = document.getElementById('calcOldPrice');
+      const saveEl = document.getElementById('calcSavingsBadge');
+      if (origTot > tot) {
+        oldEl.textContent = `${origTot} ₾`;
+        saveEl.textContent = `ზოგავ ${origTot - tot} ₾`;
+        saveEl.classList.remove('hidden');
+      } else {
+        oldEl.textContent = '';
+        saveEl.classList.add('hidden');
+      }
+      document.getElementById('calcBookLink').href = `booking.html?service=${encodeURIComponent(srv.id)}`;
+    }
+
+    function enhanceUrgencyTimers() {
+      const now = Date.now();
+      document.querySelectorAll('[data-timer-end]').forEach(el => {
+        const endMs = new Date(el.dataset.timerEnd).getTime();
+        const diff = Math.max(0, (Number.isFinite(endMs) ? endMs : now + 24 * 3600 * 1000) - now);
+        const setD = (s, v, anim) => {
+          const n = el.querySelector(s);
+          if (!n) return;
+          const t = String(v).padStart(2, '0');
+          if (n.textContent !== t) {
+            n.textContent = t;
+            if (anim) { n.classList.remove('tick-pop'); void n.offsetWidth; n.classList.add('tick-pop'); }
+          }
+        };
+        setD('.t-d', Math.floor(diff / 86400000), false);
+        setD('.t-h', Math.floor((diff % 86400000) / 3600000), false);
+        setD('.t-m', Math.floor((diff % 3600000) / 60000), false);
+        setD('.t-s', Math.floor((diff % 60000) / 1000), true);
+
+        const shell = el.closest('.urgency-shell') || el;
+        const crit = diff > 0 && diff <= 6 * 3600 * 1000;
+        shell.classList.toggle('is-critical', crit);
+        const st = el.querySelector('.urgency-status');
+        if (st) st.textContent = diff <= 0 ? 'აქცია დასრულდა' : crit ? 'სულ რამდენიმე საათი დარჩა!' : 'ფასდაკლების ფანჯარა იხურება';
+        const bar = el.querySelector('.t-bar');
+        if (bar) bar.style.width = `${Math.max(8, Math.min(100, (diff / (4 * 86400000)) * 100)).toFixed(1)}%`;
+      });
+    }
+
+    function renderServicesPage() {
+      servicesList = Array.isArray(state.services) ? state.services : [];
+      cats = ['ყველა', ...new Set(servicesList.map(s => s.category).filter(Boolean))];
+      if (!cats.includes(activeCat)) activeCat = 'ყველა';
+
+      const slotsBadge = document.getElementById('servicesSlotsBadge');
+      if (slotsBadge) {
+        slotsBadge.textContent = `დარჩა ${Number(state.settings?.slotsLeft ?? 2)} სლოტი კვირაში`;
+      }
+
+      const offerTimer = document.getElementById('servicesOfferTimer');
+      const nearestEnd = (state.settings?.promoEnd ? new Date(state.settings.promoEnd).getTime() : NaN)
+        || servicesList
+          .map(s => s.timerEnd ? new Date(s.timerEnd).getTime() : NaN)
+          .filter(t => Number.isFinite(t) && t > Date.now())
+          .sort((a, b) => a - b)[0]
+        || (Date.now() + 36 * 3600 * 1000);
+      offerTimer.dataset.timerEnd = new Date(nearestEnd).toISOString();
+
+      const sel = document.getElementById('calcService');
+      const prevVal = sel.value;
+      sel.innerHTML = servicesList.map(s => `<option value="${s.id}">${s.title}</option>`).join('');
+      if (prevVal && servicesList.some(s => s.id === prevVal)) sel.value = prevVal;
+
+      renderCats();
+      renderGrid();
+      updateCalc();
+    }
+
+    (async () => {
+      await loadStateFromServer();
+      mountShell('services');
+      initAnalyticsForPage('services');
+      renderServicesPage();
+      enhanceUrgencyTimers();
+      setInterval(() => {
+        if (typeof tickAllTimers === 'function') tickAllTimers();
+        enhanceUrgencyTimers();
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>

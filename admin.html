@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ადმინ პანელი | Bimmer Light • BMW BL</title>
+  <link rel="canonical" href="https://bimmerlight.ge/admin.html" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            carbon: '#121216',
+            hairline: '#272730',
+            neon: '#FF1E2E',
+            neonDark: '#C81020'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'Inter', 'sans-serif'],
+            display: ['Inter', '"Noto Sans Georgian"', 'sans-serif']
+          },
+          boxShadow: { 'neon-sm': '0 0 18px rgba(255,30,46,0.34)' }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(255, 30, 46, 0.075), transparent 34%),
+        radial-gradient(circle at 86% 4%, rgba(255, 30, 46, 0.05), transparent 30%),
+        linear-gradient(45deg, rgba(255,255,255,0.015) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.015) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.015) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.015) 75%);
+      background-size: 100% 100%, 100% 100%, 16px 16px, 16px 16px, 16px 16px, 16px 16px;
+      color: #E4E4E7;
+      font-family: 'Noto Sans Georgian', Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .metal-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(24,24,31,0.96) 0%, rgba(13,13,17,0.99) 100%);
+      border: 1px solid #272730;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .metal-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,30,46,0.45), transparent);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .metal-card:hover {
+      border-color: rgba(255,30,46,0.52);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.56), 0 0 20px rgba(255,30,46,0.12);
+    }
+
+    .inp {
+      width: 100%;
+      background: #09090B;
+      border: 1px solid #272730;
+      border-radius: .75rem;
+      padding: .62rem .85rem;
+      font-size: .85rem;
+      color: #fff;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .inp:focus { border-color: #FF1E2E; box-shadow: 0 0 0 3px rgba(255,30,46,0.16); }
+
+    .tab-rail {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #272730;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tab-rail::-webkit-scrollbar { display: none; }
+
+    .photo-vignette { position: relative; overflow: hidden; background: #0d0d11; }
+    .photo-vignette::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(9,9,11,0.12) 0%, rgba(9,9,11,0.86) 100%);
+      z-index: 2;
+    }
+
+    @keyframes secPulse { 0%,100% { border-color: rgba(255,30,46,.42); background:#0e090c; } 50% { border-color:#FF1E2E; box-shadow: 0 0 14px rgba(255,30,46,.52); background:#1b0b10; } }
+    @keyframes tickPop { 0% { transform: scale(1.18); color:#FF6B75; } 100% { transform: scale(1); color: inherit; } }
+    @keyframes shimmerSweep { 0% { transform: translateX(-120%); } 100% { transform: translateX(240%); } }
+    @keyframes urgentBorder { 0%,100% { border-color: rgba(255,30,46,.34); } 50% { border-color: rgba(255,30,46,.85); } }
+    @keyframes flashSaved { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.55); border-color: rgba(16,185,129,0.85); } 100% { box-shadow: none; } }
+
+    .timer-box { background:#0c0c10; border:1px solid rgba(255,30,46,.32); border-radius:.65rem; padding:.3rem .25rem; text-align:center; overflow:hidden; }
+    .timer-sec-pulse { animation: secPulse 1s ease-in-out infinite; }
+    .tick-pop { display:inline-block; animation: tickPop .32s cubic-bezier(.22,1,.36,1); }
+    .urgency-shell { position:relative; overflow:hidden; border-radius:1.15rem; background: linear-gradient(155deg, rgba(255,30,46,.08), rgba(12,12,16,.94)); border:1px solid rgba(255,30,46,.34); padding:.85rem .95rem; animation: urgentBorder 2.4s ease-in-out infinite; }
+    .urgency-shell.is-critical { background: linear-gradient(155deg, rgba(255,30,46,.16), rgba(20,9,13,.96)); box-shadow: 0 0 22px rgba(255,30,46,.16); }
+    .urgency-track { width:100%; height:.42rem; border-radius:9999px; background: rgba(255,255,255,.07); overflow:hidden; }
+    .urgency-fill { position:relative; height:100%; border-radius:9999px; background: linear-gradient(90deg, #C81020 0%, #FF1E2E 65%, #FF6B75 100%); transition: width .45s ease; overflow:hidden; }
+    .urgency-fill::after { content:''; position:absolute; inset:0; width:45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent); animation: shimmerSweep 2.1s ease-in-out infinite; }
+    .flash-saved { animation: flashSaved 0.85s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Login Gate -->
+  <div id="adminLockScreen" class="flex-1 flex items-center justify-center p-4">
+    <form onsubmit="handleAdminLogin(event)" class="metal-card rounded-3xl p-7 max-w-sm w-full space-y-4">
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 rounded-2xl bg-neon/15 border border-neon/40 text-neon flex items-center justify-center mx-auto text-xl shadow-neon-sm">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h1 class="text-xl font-black text-white">ადმინ პანელი</h1>
+        <p class="text-xs text-zinc-400">შეიყვანე პაროლი სრულ სამართავ პანელში შესასვლელად</p>
+      </div>
+      <input type="password" id="adminPassInput" required autocomplete="current-password" placeholder="პაროლი" class="inp" />
+      <div id="adminLoginErr" class="hidden text-xs text-red-400 font-bold"></div>
+      <button type="submit" class="w-full py-3 rounded-xl bg-neon hover:bg-neonDark text-white font-bold text-sm shadow-neon-sm transition">შესვლა</button>
+    </form>
+  </div>
+
+  <!-- Full Admin Panel -->
+  <div id="adminDashboard" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8 pb-24 lg:py-10 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/10 border border-neon/30 text-red-300 text-[11px] font-bold mb-1.5">
+          <span class="w-2 h-2 rounded-full bg-neon animate-pulse"></span> Bimmer Light • Control Center
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-neon"></i> სრული ადმინ პანელი
+        </h1>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="toggleKvTokenDrawer()" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 hover:bg-emerald-500/25 text-xs font-bold text-emerald-300 transition">KV Token</button>
+        <button type="button" onclick="clearSavedKvToken()" class="px-3 py-2 rounded-xl bg-carbon border border-hairline hover:border-red-500/40 text-xs font-bold text-zinc-400 hover:text-red-300 transition" title="შენახული KV Token-ის წაშლა">Clear Token</button>
+        <button type="button" onclick="syncNowToServer()" class="px-3.5 py-2 rounded-xl bg-carbon border border-hairline hover:border-neon/50 text-xs font-bold text-zinc-200 transition">Sync KV</button>
+        <button type="button" onclick="exportJsonState()" class="px-3.5 py-2 rounded-xl bg-carbon border border-hairline hover:border-neon/50 text-xs font-bold text-zinc-200 transition">JSON Export</button>
+        <label class="px-3.5 py-2 rounded-xl bg-carbon border border-hairline hover:border-neon/50 text-xs font-bold text-zinc-200 cursor-pointer transition">
+          JSON Import <input type="file" accept="application/json" onchange="importJsonState(event)" class="hidden" />
+        </label>
+        <button type="button" onclick="lockAdminSession(); location.reload();" class="px-4 py-2 rounded-xl bg-neon hover:bg-neonDark text-white text-xs font-bold shadow-neon-sm transition">გასვლა (Lock)</button>
+      </div>
+    </div>
+
+    <!-- Embedded KV Token Card (works on all mobile/in-app browsers) -->
+    <section id="kvTokenDrawer" class="hidden metal-card rounded-2xl p-4 sm:p-5 space-y-3 border-emerald-500/40">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-black text-white flex items-center gap-2">
+            <i class="fa-solid fa-key text-emerald-400"></i> Cloudflare KV ADMIN_TOKEN
+          </h2>
+          <p class="text-[11px] text-zinc-400">ჩაწერე ერთხელ — დაიმახსოვრება ამ ბრაუზერში, რომ გუნდის ცვლილებები KV-ში აიტვირთოს.</p>
+        </div>
+        <button type="button" onclick="toggleKvTokenDrawer(false)" class="text-xs text-zinc-400 hover:text-white">დახურვა ✕</button>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input id="kvTokenInput" type="password" autocomplete="off" placeholder="ჩასვი ADMIN_TOKEN" class="inp flex-1" />
+        <button type="button" onclick="saveAndSyncKvToken()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-obsidian text-xs font-black shrink-0 transition">
+          შენახვა & Sync
+        </button>
+      </div>
+    </section>
+
+    <!-- Live Telemetry & Revenue Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="metal-card rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] text-emerald-300 font-bold flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> ახლა ონლაინ
+          </div>
+          <div id="liveVisitorsCount" class="font-display text-2xl font-black text-white mt-0.5">1</div>
+          <div class="text-[10px] text-zinc-400">ბოლო 30 წმ აქტიურობა</div>
+        </div>
+        <button type="button" onclick="pingLiveCheck()" title="გადამოწმება" class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 flex items-center justify-center hover:bg-emerald-500/25 transition">
+          <i class="fa-solid fa-rotate text-xs"></i>
+        </button>
+      </div>
+
+      <div class="metal-card rounded-2xl p-4">
+        <div class="text-[11px] text-zinc-400">შემოსავალი (დადასტურებული)</div>
+        <div id="revenueConfirmed" class="font-display text-2xl font-black text-neon mt-0.5">0 ₾</div>
+        <div id="revenuePendingEst" class="text-[10px] text-amber-300">Pending ბე: 0 ₾</div>
+      </div>
+
+      <div class="metal-card rounded-2xl p-4">
+        <div class="text-[11px] text-zinc-400">დახარჯული დრო</div>
+        <div id="totalTimeSpent" class="font-display text-2xl font-black text-white mt-0.5">0წმ</div>
+        <div id="totalVisitsSub" class="text-[10px] text-zinc-400">0 ვიზიტი</div>
+      </div>
+
+      <div class="metal-card rounded-2xl p-4">
+        <div class="text-[11px] text-zinc-400">ბოლო განახლება</div>
+        <div id="lastTelemetryTick" class="font-display text-lg font-black text-white mt-1">--:--:--</div>
+        <div id="kvSyncStatusLabel" class="text-[10px] text-emerald-300">Cloudflare KV Sync</div>
+      </div>
+    </section>
+
+    <!-- Live Urgency Strip -->
+    <div id="adminOfferTimer" data-timer-end="" class="urgency-shell space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-bold text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-fire-flame-curved text-neon animate-pulse"></i>
+          <span class="urgency-status">აქციის ლაივ ტაიმერი</span>
+        </span>
+        <span id="adminSlotsPill" class="px-2.5 py-0.5 rounded-md bg-neon/15 border border-neon/35 text-red-300 text-[10px] font-bold">დარჩა 2 სლოტი</span>
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <div class="timer-box"><div class="t-d font-display font-black text-sm text-white leading-none">00</div><div class="text-[9px] text-zinc-400 mt-0.5">დღ</div></div>
+        <div class="timer-box"><div class="t-h font-display font-black text-sm text-white leading-none">00</div><div class="text-[9px] text-zinc-400 mt-0.5">სთ</div></div>
+        <div class="timer-box"><div class="t-m font-display font-black text-sm text-white leading-none">00</div><div class="text-[9px] text-zinc-400 mt-0.5">წთ</div></div>
+        <div class="timer-box timer-sec-pulse"><div class="t-s font-display font-black text-sm text-neon leading-none">00</div><div class="text-[9px] text-red-300 mt-0.5">წმ</div></div>
+      </div>
+      <div class="urgency-track"><div class="t-bar urgency-fill" style="width:65%"></div></div>
+    </div>
+
+    <!-- KPIs -->
+    <div id="adminKpiGrid" class="grid grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+    <!-- Scrollable Tabs -->
+    <div class="tab-rail" role="tablist">
+      <button type="button" onclick="switchTab('settings')" data-tab="settings" class="adm-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-neon text-white shadow-neon-sm">პარამეტრები</button>
+      <button type="button" onclick="switchTab('services')" data-tab="services" class="adm-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-carbon border border-hairline text-zinc-300">სერვისები</button>
+      <button type="button" onclick="switchTab('gallery')" data-tab="gallery" class="adm-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-carbon border border-hairline text-zinc-300">გალერეა</button>
+      <button type="button" onclick="switchTab('bookings')" data-tab="bookings" class="adm-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-carbon border border-hairline text-zinc-300">ჯავშნები</button>
+      <button type="button" onclick="switchTab('poll')" data-tab="poll" class="adm-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-carbon border border-hairline text-zinc-300">გამოკითხვა & აქსესუარები</button>
+      <button type="button" onclick="switchTab('reviews')" data-tab="reviews" class="adm-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-carbon border border-hairline text-zinc-300">შეფასებები</button>
+      <button type="button" onclick="switchTab('requests')" data-tab="requests" class="adm-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-carbon border border-hairline text-zinc-300">მოთხოვნები</button>
+      <button type="button" onclick="switchTab('analytics')" data-tab="analytics" class="adm-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-carbon border border-hairline text-zinc-300">ანალიტიკა</button>
+      <button type="button" onclick="switchTab('security')" data-tab="security" class="adm-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-carbon border border-hairline text-zinc-300">პაროლი</button>
+    </div>
+
+    <!-- 1. Settings -->
+    <section id="tab-settings" class="adm-panel space-y-4">
+      <form id="settingsForm" onsubmit="saveSettings(event)" class="space-y-4">
+        <div class="grid lg:grid-cols-3 gap-4">
+          <div class="metal-card rounded-2xl p-5 space-y-3">
+            <div class="text-xs font-black text-neon uppercase tracking-wider">1. კონტაქტი & სტატუსი</div>
+            <div><label class="text-[11px] text-zinc-400">ტელეფონი</label><input id="setPhone" class="inp mt-1" /></div>
+            <div>
+              <label class="text-[11px] text-zinc-400">სახელოსნოს სტატუსი</label>
+              <select id="setOpen" class="inp mt-1"><option value="1">ღიაა</option><option value="0">დაკეტილია</option></select>
+            </div>
+            <div><label class="text-[11px] text-zinc-400">ლოგოს URL</label><input id="setLogo" class="inp mt-1" /></div>
+          </div>
+
+          <div class="metal-card rounded-2xl p-5 space-y-3">
+            <div class="text-xs font-black text-neon uppercase tracking-wider">2. ბანკი & ბე</div>
+            <div><label class="text-[11px] text-zinc-400">ბანკი</label><input id="setBank" class="inp mt-1" /></div>
+            <div><label class="text-[11px] text-zinc-400">მიმღები</label><input id="setReceiver" class="inp mt-1" /></div>
+            <div><label class="text-[11px] text-zinc-400">IBAN</label><input id="setIban" class="inp mt-1" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-[11px] text-zinc-400">ბე (₾)</label><input id="setDeposit" type="number" class="inp mt-1" /></div>
+              <div><label class="text-[11px] text-zinc-400">შენიშვნა</label><input id="setIbanNote" class="inp mt-1" /></div>
+            </div>
+          </div>
+
+          <div class="metal-card rounded-2xl p-5 space-y-3">
+            <div class="text-xs font-black text-neon uppercase tracking-wider">3. Hero & აქცია</div>
+            <div><label class="text-[11px] text-zinc-400">Hero Before URL</label><input id="setHeroBefore" class="inp mt-1" /></div>
+            <div><label class="text-[11px] text-zinc-400">Hero After URL</label><input id="setHeroAfter" class="inp mt-1" /></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-[11px] text-zinc-400">აქცია (სთ)</label><input id="setPromoHours" type="number" min="1" max="720" value="36" class="inp mt-1" /></div>
+              <div><label class="text-[11px] text-zinc-400">სლოტები</label><input id="setSlotsLeft" type="number" min="0" max="50" value="2" class="inp mt-1" /></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="px-6 py-3 rounded-xl bg-neon hover:bg-neonDark text-white text-xs font-bold shadow-neon-sm transition">
+          პარამეტრების შენახვა
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. Services -->
+    <section id="tab-services" class="adm-panel hidden space-y-4">
+      <div class="metal-card rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleAddServiceDrawer()" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-white/[0.02] transition">
+          <span class="text-sm font-black text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-neon/20 border border-neon/40 text-neon flex items-center justify-center text-xs"><i class="fa-solid fa-plus"></i></span>
+            ახალი სერვისის დამატება
+          </span>
+          <i id="addSrvChevron" class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform"></i>
+        </button>
+
+        <form id="addServiceDrawer" onsubmit="addService(event)" class="hidden px-5 pb-5 pt-2 border-t border-hairline/70 space-y-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="srvTitle" required placeholder="სერვისის სახელი" class="inp" />
+            <input id="srvCat" required placeholder="კატეგორია (მაგ: Bi-LED)" class="inp" />
+            <input id="srvPrice" type="number" required placeholder="ფასი (₾)" class="inp" />
+            <input id="srvDisc" type="number" value="0" min="0" max="90" placeholder="ფასდაკლება %" class="inp" />
+            <input id="srvPhoto" placeholder="ფოტოს URL" class="inp" />
+            <input id="srvDesc" placeholder="მოკლე აღწერა" class="inp" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="toggleAddServiceDrawer(false)" class="px-4 py-2.5 rounded-xl bg-white/5 border border-hairline text-xs font-bold text-zinc-300">გაუქმება</button>
+            <button class="px-5 py-2.5 rounded-xl bg-neon hover:bg-neonDark text-white text-xs font-bold shadow-neon-sm transition">შენახვა</button>
+          </div>
+        </form>
+      </div>
+      <div id="adminServicesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 3. Gallery -->
+    <section id="tab-gallery" class="adm-panel hidden space-y-4">
+      <div class="metal-card rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleAddGalleryDrawer()" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-white/[0.02] transition">
+          <span class="text-sm font-black text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-neon/20 border border-neon/40 text-neon flex items-center justify-center text-xs"><i class="fa-solid fa-plus"></i></span>
+            გალერეაში დამატება
+          </span>
+          <i id="addGalChevron" class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform"></i>
+        </button>
+        <form id="addGalleryDrawer" onsubmit="addGalleryItem(event)" class="hidden px-5 pb-5 pt-2 border-t border-hairline/70 grid sm:grid-cols-2 gap-3">
+          <input id="galTitle" required placeholder="პროექტი (მაგ: F10 Bi-LED)" class="inp" />
+          <input id="galTag" required placeholder="თეგი" class="inp" />
+          <input id="galBefore" required placeholder="Before URL" class="inp" />
+          <input id="galAfter" required placeholder="After URL" class="inp" />
+          <button class="sm:col-span-2 py-2.5 rounded-xl bg-neon hover:bg-neonDark text-white text-xs font-bold transition">შენახვა</button>
+        </form>
+      </div>
+      <div id="adminGalleryList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 4. Bookings -->
+    <section id="tab-bookings" class="adm-panel hidden metal-card rounded-2xl p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-black text-white">ჯავშნები</h2>
+        <div class="flex gap-1.5">
+          <button type="button" onclick="bookingFilter='All';renderAllAdminLists();" class="px-3 py-1 rounded-lg bg-white/10 text-[11px] font-bold">All</button>
+          <button type="button" onclick="bookingFilter='Pending';renderAllAdminLists();" class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[11px] font-bold">Pending</button>
+          <button type="button" onclick="bookingFilter='Confirmed';renderAllAdminLists();" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">Confirmed</button>
+        </div>
+      </div>
+      <div id="adminBookingsList" class="space-y-2"></div>
+    </section>
+
+    <!-- 5. Poll & Accessories -->
+    <section id="tab-poll" class="adm-panel hidden space-y-4">
+      <div class="metal-card rounded-2xl p-5 space-y-4">
+        <h2 class="text-sm font-black text-white">აქსესუარების გამოკითხვის მართვა</h2>
+        <form onsubmit="addPollOption(event)" class="flex flex-col sm:flex-row gap-3">
+          <input id="pollTitleInp" required placeholder="ახალი გამოკითხვის ოფცია (მაგ: Laser Angel Eyes)" class="inp" />
+          <button class="px-5 py-2.5 rounded-xl bg-neon hover:bg-neonDark text-white text-xs font-bold shrink-0 transition">+ ოფციის დამატება</button>
+        </form>
+        <div id="adminPollList" class="space-y-2"></div>
+      </div>
+
+      <div class="metal-card rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-box-open text-neon"></i>
+              აქსესუარების დამატება / კატალოგი
+            </h2>
+            <p class="text-[11px] text-zinc-400 mt-0.5">დაამატე ან განაახლე აქსესუარები პირდაპირ KV ბაზაში.</p>
+          </div>
+          <span id="accCountBadge" class="text-[11px] font-bold text-zinc-400">0 ერთეული</span>
+        </div>
+
+        <form onsubmit="addAccessoryItem(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <input id="accTitleInp" required placeholder="აქსესუარის სახელი" class="inp lg:col-span-2" />
+          <input id="accModelInp" placeholder="BMW მოდელი (მაგ: E92 / F30)" class="inp" />
+          <input id="accPriceInp" type="number" min="0" placeholder="ფასი (₾)" class="inp" />
+          <input id="accPhotoInp" placeholder="ფოტოს URL (არასავალდებულო)" class="inp" />
+          <input id="accDescInp" placeholder="მოკლე აღწერა" class="inp sm:col-span-2 lg:col-span-4" />
+          <button class="py-2.5 px-4 rounded-xl bg-neon hover:bg-neonDark text-white text-xs font-bold transition">+ აქსესუარის დამატება</button>
+        </form>
+
+        <div id="adminAccessoriesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- 6. Reviews -->
+    <section id="tab-reviews" class="adm-panel hidden metal-card rounded-2xl p-5 space-y-2.5">
+      <h2 class="text-sm font-black text-white">შეფასებები</h2>
+      <div id="adminReviewsList" class="space-y-2"></div>
+    </section>
+
+    <!-- 7. Requests -->
+    <section id="tab-requests" class="adm-panel hidden metal-card rounded-2xl p-5 space-y-2.5">
+      <h2 class="text-sm font-black text-white">აქსესუარების მოთხოვნები</h2>
+      <div id="adminRequestsList" class="space-y-2"></div>
+    </section>
+
+    <!-- 8. Analytics -->
+    <section id="tab-analytics" class="adm-panel hidden metal-card rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-black text-white">ანალიტიკა & ივენთები</h2>
+        <button type="button" onclick="resetAnalytics()" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 text-xs font-bold">Reset</button>
+      </div>
+      <div id="adminAnalyticsBody" class="space-y-3 text-xs"></div>
+    </section>
+
+    <!-- 9. Security -->
+    <section id="tab-security" class="adm-panel hidden metal-card rounded-2xl p-6 space-y-3">
+      <h2 class="text-base font-black text-white">ადმინის პაროლის შეცვლა</h2>
+      <form onsubmit="handleChangePassword(event)" class="space-y-3">
+        <div class="grid sm:grid-cols-3 gap-3">
+          <input type="password" id="curPassInput" required placeholder="მიმდინარე პაროლი" class="inp" />
+          <input type="password" id="newPassInput" required minlength="6" placeholder="ახალი პაროლი (მინ. 6)" class="inp" />
+          <input type="password" id="repPassInput" required minlength="6" placeholder="გაიმეორე ახალი პაროლი" class="inp" />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="px-5 py-2.5 rounded-xl bg-neon text-white text-xs font-bold">პაროლის განახლება</button>
+          <button type="button" onclick="resetAdminPasswordToDefault().then(()=>showToast('პაროლი დაბრუნდა bim2027er-ზე','info'))" class="px-4 py-2.5 rounded-xl bg-white/10 text-zinc-200 text-xs font-bold">საწყისზე დაბრუნება</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    mountShell('admin');
+    initAnalyticsForPage('admin');
+    ensureAdminAuthInit();
+
+    let bookingFilter = 'All';
+    const openServiceEditors = new Set();
+    const openGalleryEditors = new Set();
+    const openAccessoryEditors = new Set();
+    const LIVE_KEY = 'bl_live_heartbeats_v1';
+    const KV_TOKEN_KEY = 'bimmerlight_kv_admin_token_v1';
+    const SESSION_ID = 'adm_' + Math.random().toString(36).slice(2, 8);
+
+    function getKvToken() {
+      return (localStorage.getItem(KV_TOKEN_KEY) || sessionStorage.getItem(KV_TOKEN_KEY) || '').trim();
+    }
+
+    function saveKvToken(token) {
+      const clean = (token || '').trim();
+      if (clean) {
+        localStorage.setItem(KV_TOKEN_KEY, clean);
+        sessionStorage.setItem(KV_TOKEN_KEY, clean);
+      } else {
+        localStorage.removeItem(KV_TOKEN_KEY);
+        sessionStorage.removeItem(KV_TOKEN_KEY);
+      }
+    }
+
+    function toggleKvTokenDrawer(forceState) {
+      const drawer = document.getElementById('kvTokenDrawer');
+      if (!drawer) return;
+      const nextOpen = typeof forceState === 'boolean' ? forceState : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !nextOpen);
+      const inp = document.getElementById('kvTokenInput');
+      if (nextOpen && inp) {
+        inp.value = getKvToken();
+        inp.focus();
+      }
+    }
+
+    async function saveAndSyncKvToken() {
+      const inp = document.getElementById('kvTokenInput');
+      const token = (inp?.value || '').trim();
+      if (!token) {
+        showToast('ჩაწერე ADMIN_TOKEN', 'info');
+        inp?.focus();
+        return;
+      }
+      saveKvToken(token);
+      toggleKvTokenDrawer(false);
+      await persistAndSync('KV Token შენახულია და სინქრონიზაცია დასრულდა!');
+    }
+
+    function clearSavedKvToken() {
+      saveKvToken('');
+      const inp = document.getElementById('kvTokenInput');
+      if (inp) inp.value = '';
+      const statusEl = document.getElementById('kvSyncStatusLabel');
+      if (statusEl) { statusEl.textContent = 'Local Only (No Token)'; statusEl.className = 'text-[10px] text-amber-300'; }
+      showToast('შენახული KV Token წაიშალა', 'info');
+    }
+
+    async function persistAndSync(successMsg) {
+      persistState();
+      const statusEl = document.getElementById('kvSyncStatusLabel');
+      const token = getKvToken();
+      if (!token) {
+        if (statusEl) { statusEl.textContent = 'Token Saved? No (Click KV Token)'; statusEl.className = 'text-[10px] text-amber-300'; }
+        toggleKvTokenDrawer(true);
+        showToast('KV Token არ არის მითითებული — ჩასვი ზედა ველში', 'info');
+        return false;
+      }
+      const ok = await saveStateToServer(token);
+      if (ok) {
+        if (statusEl) { statusEl.textContent = 'Cloudflare KV Synced'; statusEl.className = 'text-[10px] text-emerald-300'; }
+        if (successMsg) showToast(successMsg);
+        return true;
+      } else {
+        if (statusEl) { statusEl.textContent = 'KV Error / 401'; statusEl.className = 'text-[10px] text-red-400'; }
+        showToast('KV-ში ვერ შეინახა — შეამოწმე ADMIN_TOKEN', 'info');
+        return false;
+      }
+    }
+
+    async function syncNowToServer() {
+      await persistAndSync('სრული სინქრონიზაცია KV-თან დასრულდა!');
+    }
+
+    function pingLiveCheck() {
+      try {
+        const now = Date.now();
+        const map = JSON.parse(localStorage.getItem(LIVE_KEY) || '{}');
+        map[SESSION_ID] = now;
+        Object.keys(map).forEach(k => { if (now - map[k] > 30000) delete map[k]; });
+        localStorage.setItem(LIVE_KEY, JSON.stringify(map));
+        const activeCount = Math.max(1, Object.keys(map).length);
+        const el = document.getElementById('liveVisitorsCount');
+        if (el) el.textContent = String(activeCount);
+      } catch {}
+    }
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      if (h > 0) return `${h}სთ ${m}წმ`;
+      if (m > 0) return `${m}წთ ${r}წმ`;
+      return `${r}წმ`;
+    }
+
+    function syncTelemetry() {
+      pingLiveCheck();
+      const bookings = Array.isArray(state.bookings) ? state.bookings : [];
+      const services = Array.isArray(state.services) ? state.services : [];
+      const deposit = Number(state.settings?.depositAmount ?? 50);
+
+      const confirmedRev = bookings
+        .filter(b => b.status === 'Confirmed')
+        .reduce((acc, b) => {
+          const srv = services.find(s => s.id === b.serviceId || s.title === b.serviceTitle);
+          const price = srv ? calcDiscounted(srv.price, srv.discountPercent) : deposit;
+          return acc + (Number(price) || 0);
+        }, 0);
+
+      const pendingCount = bookings.filter(b => b.status === 'Pending').length;
+      const pendingEst = pendingCount * deposit;
+
+      const pv = state.analytics?.pageViews || {};
+      const totalSec = Object.values(pv).reduce((acc, v) => acc + (Number(v.timeSec) || 0), 0);
+
+      const revEl = document.getElementById('revenueConfirmed');
+      const penEl = document.getElementById('revenuePendingEst');
+      const timeEl = document.getElementById('totalTimeSpent');
+      const visEl = document.getElementById('totalVisitsSub');
+      const tickEl = document.getElementById('lastTelemetryTick');
+      const statusEl = document.getElementById('kvSyncStatusLabel');
+
+      if (revEl) revEl.textContent = `${confirmedRev} ₾`;
+      if (penEl) penEl.textContent = `Pending ბე: ${pendingEst} ₾ (${pendingCount})`;
+      if (timeEl) timeEl.textContent = formatDuration(totalSec);
+      if (visEl) visEl.textContent = `${state.analytics?.totalVisits || 0} ვიზიტი`;
+      if (tickEl) tickEl.textContent = new Date().toLocaleTimeString('ka-GE', { hour12: false });
+      if (statusEl && !getKvToken()) {
+        statusEl.textContent = 'Token Saved? No (Click KV Token)';
+        statusEl.className = 'text-[10px] text-amber-300';
+      }
+    }
+
+    function toggleAddServiceDrawer(forceState) {
+      const el = document.getElementById('addServiceDrawer');
+      const chev = document.getElementById('addSrvChevron');
+      const nextOpen = typeof forceState === 'boolean' ? forceState : el.classList.contains('hidden');
+      el.classList.toggle('hidden', !nextOpen);
+      chev.style.transform = nextOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function toggleAddGalleryDrawer(forceState) {
+      const el = document.getElementById('addGalleryDrawer');
+      const chev = document.getElementById('addGalChevron');
+      const nextOpen = typeof forceState === 'boolean' ? forceState : el.classList.contains('hidden');
+      el.classList.toggle('hidden', !nextOpen);
+      chev.style.transform = nextOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function toggleServiceEditor(id) {
+      if (openServiceEditors.has(id)) openServiceEditors.delete(id);
+      else openServiceEditors.add(id);
+      renderAllAdminLists();
+    }
+
+    function toggleGalleryEditor(id) {
+      if (openGalleryEditors.has(id)) openGalleryEditors.delete(id);
+      else openGalleryEditors.add(id);
+      renderAllAdminLists();
+    }
+
+    function toggleAccessoryEditor(id) {
+      if (openAccessoryEditors.has(id)) openAccessoryEditors.delete(id);
+      else openAccessoryEditors.add(id);
+      renderAllAdminLists();
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      if (await verifyAdminPassword(adminPassInput.value)) {
+        sessionStorage.setItem('bl_admin_unlocked', '1');
+        adminLoginErr.classList.add('hidden');
+        await loadStateFromServer();
+        showAdminDashboard();
+      } else {
+        adminLoginErr.textContent = 'პაროლი არასწორია!';
+        adminLoginErr.classList.remove('hidden');
+      }
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      if (newPassInput.value !== repPassInput.value) { showToast('ახალი პაროლი არ ემთხვევა', 'info'); return; }
+      const r = await changeAdminPassword(curPassInput.value, newPassInput.value);
+      if (!r.ok) { showToast(r.error, 'info'); return; }
+      e.target.reset();
+      showToast('პაროლი წარმატებით შეიცვალა!');
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.adm-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + name)?.classList.remove('hidden');
+      document.querySelectorAll('.adm-tab').forEach(b => {
+        const active = b.dataset.tab === name;
+        b.className = `adm-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-neon text-white shadow-neon-sm' : 'bg-carbon border border-hairline text-zinc-300'}`;
+      });
+    }
+
+    function syncAdminTimer() {
+      const el = document.getElementById('adminOfferTimer');
+      if (!el) return;
+      const slots = Number(state.settings?.slotsLeft ?? 2);
+      const pill = document.getElementById('adminSlotsPill');
+      if (pill) pill.textContent = `დარჩა ${slots} სლოტი`;
+
+      const endMs = new Date(
+        state.settings?.promoEnd
+        || (state.services || []).map(s => s.timerEnd).find(Boolean)
+        || (Date.now() + 36 * 3600 * 1000)
+      ).getTime();
+      el.dataset.timerEnd = new Date(endMs).toISOString();
+
+      const diff = Math.max(0, endMs - Date.now());
+      const setD = (s, v, anim) => {
+        const n = el.querySelector(s);
+        if (!n) return;
+        const t = String(v).padStart(2, '0');
+        if (n.textContent !== t) {
+          n.textContent = t;
+          if (anim) { n.classList.remove('tick-pop'); void n.offsetWidth; n.classList.add('tick-pop'); }
+        }
+      };
+      setD('.t-d', Math.floor(diff / 86400000), false);
+      setD('.t-h', Math.floor((diff % 86400000) / 3600000), false);
+      setD('.t-m', Math.floor((diff % 3600000) / 60000), false);
+      setD('.t-s', Math.floor((diff % 60000) / 1000), true);
+
+      const crit = diff > 0 && diff <= 6 * 3600 * 1000;
+      el.classList.toggle('is-critical', crit);
+      const st = el.querySelector('.urgency-status');
+      if (st) st.textContent = diff <= 0 ? 'აქცია დასრულდა' : crit ? 'სულ რამდენიმე საათი დარჩა!' : 'აქციის ლაივ ტაიმერი';
+      const bar = el.querySelector('.t-bar');
+      if (bar) bar.style.width = `${Math.max(8, Math.min(100, (diff / (4 * 86400000)) * 100)).toFixed(1)}%`;
+    }
+
+    function showAdminDashboard() {
+      adminLockScreen.classList.add('hidden');
+      adminDashboard.classList.remove('hidden');
+      const s = state.settings || {};
+      setPhone.value = s.phone || '';
+      setBank.value = s.bankName || '';
+      setReceiver.value = s.receiverName || '';
+      setIban.value = s.iban || '';
+      setDeposit.value = s.depositAmount ?? 50;
+      setOpen.value = s.isOpen ? '1' : '0';
+      setLogo.value = s.logoUrl || '';
+      setHeroBefore.value = s.heroBefore || '';
+      setHeroAfter.value = s.heroAfter || '';
+      setIbanNote.value = s.ibanNote || '';
+      setSlotsLeft.value = s.slotsLeft ?? 2;
+
+      const pending = (state.bookings || []).filter(b => b.status === 'Pending').length;
+      adminKpiGrid.innerHTML = `
+        <div class="metal-card rounded-2xl p-4"><div class="text-[11px] text-zinc-400">ვიზიტები</div><div class="font-display text-2xl font-black text-white">${state.analytics?.totalVisits || 0}</div></div>
+        <div class="metal-card rounded-2xl p-4"><div class="text-[11px] text-zinc-400">სერვისები</div><div class="font-display text-2xl font-black text-white">${(state.services || []).length}</div></div>
+        <div class="metal-card rounded-2xl p-4"><div class="text-[11px] text-amber-400">Pending ჯავშანი</div><div class="font-display text-2xl font-black text-amber-400">${pending}</div></div>
+        <div class="metal-card rounded-2xl p-4"><div class="text-[11px] text-zinc-400">აქსესუარები</div><div class="font-display text-2xl font-black text-white">${(state.accessories || []).length}</div></div>
+        <div class="metal-card rounded-2xl p-4"><div class="text-[11px] text-zinc-400">მოთხოვნები</div><div class="font-display text-2xl font-black text-white">${(state.accessoryRequests || []).length}</div></div>`;
+      renderAllAdminLists();
+      syncAdminTimer();
+      syncTelemetry();
+    }
+
+    async function saveSettings(e) {
+      e.preventDefault();
+      const promoHours = Math.max(1, Number(setPromoHours.value) || 36);
+      const nextEnd = futureIso(promoHours, 0);
+      state.settings = {
+        ...state.settings,
+        phone: setPhone.value.trim(),
+        bankName: setBank.value.trim(),
+        receiverName: setReceiver.value.trim(),
+        iban: setIban.value.trim(),
+        depositAmount: Number(setDeposit.value) || 0,
+        isOpen: setOpen.value === '1',
+        logoUrl: setLogo.value.trim(),
+        heroBefore: setHeroBefore.value.trim(),
+        heroAfter: setHeroAfter.value.trim(),
+        ibanNote: setIbanNote.value.trim(),
+        slotsLeft: Number(setSlotsLeft.value) || 0,
+        promoEnd: nextEnd
+      };
+      state.services = (state.services || []).map(srv => ({ ...srv, timerEnd: nextEnd }));
+      if (typeof renderLogoInto === 'function') {
+        renderLogoInto('headerLogoSlot', state.settings.logoUrl);
+        renderLogoInto('footerLogoSlot', state.settings.logoUrl);
+      }
+      const form = document.getElementById('settingsForm');
+      form?.classList.add('flash-saved');
+      setTimeout(() => form?.classList.remove('flash-saved'), 900);
+      syncAdminTimer();
+      syncTelemetry();
+      await persistAndSync('პარამეტრები და აქციის ტაიმერი შეინახა KV-ში!');
+    }
+
+    async function addService(e) {
+      e.preventDefault();
+      state.services.unshift({
+        id: 's_' + Date.now(),
+        title: srvTitle.value.trim(),
+        category: srvCat.value.trim(),
+        price: Number(srvPrice.value) || 0,
+        discountPercent: Number(srvDisc.value) || 0,
+        timerEnd: state.settings?.promoEnd || futureIso(36, 0),
+        slotsLeft: Number(state.settings?.slotsLeft ?? 2),
+        duration: '3 სთ',
+        warranty: '12 თვე',
+        photo: srvPhoto.value.trim() || state.settings.heroAfter,
+        desc: srvDesc.value.trim(),
+        includes: ['სტანდარტული პაკეტი']
+      });
+      e.target.reset();
+      toggleAddServiceDrawer(false);
+      renderAllAdminLists();
+      await persistAndSync('სერვისი დაემატა და აიტვირთა KV-ში!');
+    }
+
+    async function updateServiceInline(id) {
+      const srv = (state.services || []).find(s => s.id === id);
+      if (!srv) return;
+      srv.title = (document.getElementById('t_' + id)?.value || srv.title).trim();
+      srv.category = (document.getElementById('c_' + id)?.value || srv.category).trim();
+      const p = Number(document.getElementById('p_' + id)?.value);
+      const d = Number(document.getElementById('d_' + id)?.value);
+      const ph = (document.getElementById('ph_' + id)?.value || '').trim();
+      if (Number.isFinite(p) && p >= 0) srv.price = p;
+      if (Number.isFinite(d) && d >= 0 && d <= 90) srv.discountPercent = d;
+      if (ph) srv.photo = ph;
+      openServiceEditors.delete(id);
+      renderAllAdminLists();
+      await persistAndSync('სერვისი განახლდა KV-ში!');
+    }
+
+    async function addGalleryItem(e) {
+      e.preventDefault();
+      state.gallery.unshift({ id: 'g_' + Date.now(), title: galTitle.value.trim(), tag: galTag.value.trim(), before: galBefore.value.trim(), after: galAfter.value.trim() });
+      e.target.reset();
+      toggleAddGalleryDrawer(false);
+      renderAllAdminLists();
+      await persistAndSync('გალერეას დაემატა და აიტვირთა KV-ში!');
+    }
+
+    async function updateGalleryInline(id) {
+      const item = (state.gallery || []).find(g => g.id === id);
+      if (!item) return;
+      item.title = (document.getElementById('gt_' + id)?.value || item.title).trim();
+      item.tag = (document.getElementById('gg_' + id)?.value || item.tag).trim();
+      const b = (document.getElementById('gb_' + id)?.value || '').trim();
+      const a = (document.getElementById('ga_' + id)?.value || '').trim();
+      if (b) item.before = b;
+      if (a) item.after = a;
+      openGalleryEditors.delete(id);
+      renderAllAdminLists();
+      await persistAndSync('გალერეის პროექტი განახლდა KV-ში!');
+    }
+
+    async function addPollOption(e) {
+      e.preventDefault();
+      state.accessoryPoll = state.accessoryPoll || [];
+      state.accessoryPoll.unshift({ id: 'poll_' + Date.now(), title: pollTitleInp.value.trim(), votes: 1 });
+      e.target.reset();
+      renderAllAdminLists();
+      await persistAndSync('ოფცია დაემატა KV-ში!');
+    }
+
+    async function addAccessoryItem(e) {
+      e.preventDefault();
+      state.accessories = state.accessories || [];
+      state.accessories.unshift({
+        id: 'acc_' + Date.now(),
+        title: accTitleInp.value.trim(),
+        model: accModelInp.value.trim() || 'Universal BMW',
+        price: Number(accPriceInp.value) || 0,
+        photo: accPhotoInp.value.trim() || '',
+        desc: accDescInp.value.trim() || ''
+      });
+      e.target.reset();
+      showAdminDashboard();
+      await persistAndSync('აქსესუარი დაემატა KV-ში!');
+    }
+
+    async function updateAccessoryInline(id) {
+      const acc = (state.accessories || []).find(x => x.id === id);
+      if (!acc) return;
+      acc.title = (document.getElementById('at_' + id)?.value || acc.title).trim();
+      acc.model = (document.getElementById('am_' + id)?.value || acc.model).trim();
+      const pr = Number(document.getElementById('ap_' + id)?.value);
+      if (Number.isFinite(pr) && pr >= 0) acc.price = pr;
+      acc.photo = (document.getElementById('aph_' + id)?.value || '').trim();
+      acc.desc = (document.getElementById('ad_' + id)?.value || '').trim();
+      openAccessoryEditors.delete(id);
+      renderAllAdminLists();
+      await persistAndSync('აქსესუარი განახლდა KV-ში!');
+    }
+
+    function renderAllAdminLists() {
+      adminServicesList.innerHTML = (state.services || []).map(s => {
+        const disc = Number(s.discountPercent) || 0;
+        const fp = calcDiscounted(s.price, disc);
+        const hasDisc = disc > 0 && fp < s.price;
+        const isOpen = openServiceEditors.has(s.id);
+        const imgSrc = s.photo || state.settings?.heroAfter || '';
+
+        return `
+          <article class="metal-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="photo-vignette h-32 relative">
+              <img src="${escapeAttr(imgSrc)}" alt="${escapeAttr(s.title || '')}" class="w-full h-full object-cover" onerror="handleImgError(this,'${escapeAttr(s.category || 'BMW BL')}')" />
+              ${hasDisc ? `<span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-lg bg-neon text-white text-[10px] font-black">-${disc}%</span>` : ''}
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3 text-xs">
+              <div>
+                <div class="text-[10px] font-bold text-neon uppercase">${s.category || 'BMW BL'}</div>
+                <div class="text-sm font-black text-white mt-0.5">${s.title}</div>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="font-display text-base font-black text-white">${fp} ₾</span>
+                  ${hasDisc ? `<span class="text-[11px] text-zinc-500 line-through font-display">${s.price} ₾</span>` : ''}
+                </div>
+              </div>
+              <div class="flex items-center gap-2 pt-2 border-t border-hairline/60">
+                <button type="button" onclick="toggleServiceEditor('${s.id}')" class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-hairline text-white font-bold transition">
+                  ${isOpen ? 'ჩაკეცვა' : 'რედაქტირება'}
+                </button>
+                <button type="button" onclick="delSrv('${s.id}')" class="px-3 py-2 rounded-xl bg-red-500/15 text-red-400 font-bold">წაშლა</button>
+              </div>
+              ${isOpen ? `
+                <div class="space-y-2 pt-2 border-t border-hairline/60">
+                  <input id="t_${s.id}" value="${escapeAttr(s.title || '')}" class="inp !py-1.5 !text-xs" placeholder="სახელი" />
+                  <div class="grid grid-cols-3 gap-2">
+                    <input id="c_${s.id}" value="${escapeAttr(s.category || '')}" class="inp !py-1.5 !text-xs" placeholder="კატეგორია" />
+                    <input id="p_${s.id}" type="number" value="${s.price}" class="inp !py-1.5 !text-xs" placeholder="ფასი" />
+                    <input id="d_${s.id}" type="number" min="0" max="90" value="${disc}" class="inp !py-1.5 !text-xs" placeholder="%" />
+                  </div>
+                  <input id="ph_${s.id}" value="${escapeAttr(s.photo || '')}" class="inp !py-1.5 !text-xs" placeholder="ფოტოს URL" />
+                  <button type="button" onclick="updateServiceInline('${s.id}')" class="w-full py-2 rounded-xl bg-neon text-white font-bold">შენახვა</button>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      adminGalleryList.innerHTML = (state.gallery || []).map(g => {
+        const isOpen = openGalleryEditors.has(g.id);
+        const previewSrc = g.after || g.before || state.settings?.heroAfter || '';
+
+        return `
+          <article class="metal-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="photo-vignette h-32 relative">
+              <img src="${escapeAttr(previewSrc)}" alt="${escapeAttr(g.title || '')}" class="w-full h-full object-cover" onerror="handleImgError(this,'${escapeAttr(g.tag || 'BMW BL')}')" />
+              <span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-lg bg-obsidian/85 border border-hairline text-red-300 text-[10px] font-bold">${g.tag || 'Gallery'}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3 text-xs">
+              <div class="text-sm font-black text-white">${g.title}</div>
+              <div class="flex items-center gap-2 pt-2 border-t border-hairline/60">
+                <button type="button" onclick="toggleGalleryEditor('${g.id}')" class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-hairline text-white font-bold transition">
+                  ${isOpen ? 'ჩაკეცვა' : 'რედაქტირება'}
+                </button>
+                <button type="button" onclick="delGal('${g.id}')" class="px-3 py-2 rounded-xl bg-red-500/15 text-red-400 font-bold">წაშლა</button>
+              </div>
+              ${isOpen ? `
+                <div class="space-y-2 pt-2 border-t border-hairline/60">
+                  <input id="gt_${g.id}" value="${escapeAttr(g.title || '')}" class="inp !py-1.5 !text-xs" placeholder="პროექტის სახელი" />
+                  <input id="gg_${g.id}" value="${escapeAttr(g.tag || '')}" class="inp !py-1.5 !text-xs" placeholder="თეგი" />
+                  <input id="gb_${g.id}" value="${escapeAttr(g.before || '')}" class="inp !py-1.5 !text-xs" placeholder="Before URL" />
+                  <input id="ga_${g.id}" value="${escapeAttr(g.after || '')}" class="inp !py-1.5 !text-xs" placeholder="After URL" />
+                  <button type="button" onclick="updateGalleryInline('${g.id}')" class="w-full py-2 rounded-xl bg-neon text-white font-bold">შენახვა</button>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const filteredBookings = (state.bookings || []).filter(b => bookingFilter === 'All' || b.status === bookingFilter);
+      adminBookingsList.innerHTML = filteredBookings.length
+        ? filteredBookings.map(b => `
+          <div class="rounded-xl bg-obsidian border border-hairline p-3.5 flex flex-wrap justify-between items-center gap-2 text-xs">
+            <span><strong class="text-white">${b.code}</strong> • ${b.name} • ${b.model} • ${b.serviceTitle} • <strong class="${b.status==='Confirmed'?'text-emerald-400':'text-amber-400'}">${b.status}</strong></span>
+            <div class="flex gap-2">
+              ${b.status!=='Confirmed'?`<button type="button" onclick="confB('${b.id}')" class="px-3 py-1 rounded bg-emerald-500 text-white font-bold">დადასტურება</button>`:''}
+              <button type="button" onclick="delB('${b.id}')" class="px-3 py-1 rounded bg-red-500/20 text-red-400 font-bold">წაშლა</button>
+            </div>
+          </div>
+        `).join('')
+        : '<div class="text-zinc-500 text-xs">ჯავშნები არ არის</div>';
+
+      adminPollList.innerHTML = (state.accessoryPoll || []).map(p => `
+        <div class="rounded-xl bg-obsidian border border-hairline p-3 flex flex-wrap justify-between items-center gap-2 text-xs">
+          <span class="text-white font-bold">${p.title} <span class="text-neon font-display">(${p.votes || 0} ხმა)</span></span>
+          <div class="flex gap-2">
+            <button type="button" onclick="bumpPoll('${p.id}')" class="px-2.5 py-1 rounded bg-white/10 text-white font-bold">+1</button>
+            <button type="button" onclick="delPoll('${p.id}')" class="px-2.5 py-1 rounded bg-red-500/20 text-red-400 font-bold">წაშლა</button>
+          </div>
+        </div>
+      `).join('');
+
+      const accessories = Array.isArray(state.accessories) ? state.accessories : [];
+      const accBadge = document.getElementById('accCountBadge');
+      if (accBadge) accBadge.textContent = `${accessories.length} ერთეული`;
+
+      adminAccessoriesList.innerHTML = accessories.length
+        ? accessories.map(a => {
+          const isOpen = openAccessoryEditors.has(a.id);
+          return `
+            <div class="rounded-xl bg-obsidian border border-hairline p-3.5 space-y-2.5 text-xs">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-bold text-neon uppercase">${a.model || 'BMW'}</div>
+                  <div class="text-sm font-black text-white">${a.title}</div>
+                  <div class="font-display text-zinc-200 font-bold mt-0.5">${Number(a.price) || 0} ₾</div>
+                  ${a.desc ? `<div class="text-[11px] text-zinc-400 mt-1">${a.desc}</div>` : ''}
+                </div>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button type="button" onclick="toggleAccessoryEditor('${a.id}')" class="flex-1 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-hairline text-white font-bold">${isOpen ? 'ჩაკეცვა' : 'რედაქტირება'}</button>
+                <button type="button" onclick="delAcc('${a.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 font-bold">წაშლა</button>
+              </div>
+              ${isOpen ? `
+                <div class="space-y-2 pt-2 border-t border-hairline/60">
+                  <input id="at_${a.id}" value="${escapeAttr(a.title || '')}" class="inp !py-1.5 !text-xs" placeholder="სახელი" />
+                  <div class="grid grid-cols-2 gap-2">
+                    <input id="am_${a.id}" value="${escapeAttr(a.model || '')}" class="inp !py-1.5 !text-xs" placeholder="მოდელი" />
+                    <input id="ap_${a.id}" type="number" value="${Number(a.price) || 0}" class="inp !py-1.5 !text-xs" placeholder="ფასი" />
+                  </div>
+                  <input id="aph_${a.id}" value="${escapeAttr(a.photo || '')}" class="inp !py-1.5 !text-xs" placeholder="ფოტოს URL" />
+                  <input id="ad_${a.id}" value="${escapeAttr(a.desc || '')}" class="inp !py-1.5 !text-xs" placeholder="აღწერა" />
+                  <button type="button" onclick="updateAccessoryInline('${a.id}')" class="w-full py-1.5 rounded-lg bg-neon text-white font-bold">შენახვა</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')
+        : '<div class="text-zinc-500 text-xs col-span-full">აქსესუარები ჯერ არ არის დამატებული</div>';
+
+      adminReviewsList.innerHTML = (state.reviews || []).length
+        ? state.reviews.map(r => `
+          <div class="rounded-xl bg-obsidian border border-hairline p-3.5 flex flex-wrap justify-between items-center gap-2 text-xs">
+            <span><strong class="text-white">${r.name}</strong> (${r.rating}/5) — ${r.text} [${r.status}]</span>
+            <div class="flex gap-2">
+              ${r.status!=='published'?`<button type="button" onclick="pubR('${r.id}')" class="px-2.5 py-1 rounded bg-emerald-500 text-white font-bold">გამოქვეყნება</button>`:''}
+              <button type="button" onclick="delR('${r.id}')" class="px-2.5 py-1 rounded bg-red-500/20 text-red-400 font-bold">წაშლა</button>
+            </div>
+          </div>
+        `).join('')
+        : '<div class="text-zinc-500 text-xs">შეფასებები არ არის</div>';
+
+      adminRequestsList.innerHTML = (state.accessoryRequests || []).length
+        ? state.accessoryRequests.map((q,i)=>`
+          <div class="rounded-xl bg-obsidian border border-hairline p-3 flex justify-between text-xs">
+            <span>${q.model} — ${q.item} (${q.date})</span>
+            <button type="button" onclick="delReq(${i})" class="text-red-400 font-bold">წაშლა</button>
+          </div>
+        `).join('')
+        : '<div class="text-zinc-500 text-xs">მოთხოვნები არ არის</div>';
+
+      const pv = state.analytics?.pageViews || {};
+      adminAnalyticsBody.innerHTML = `
+        <div class="grid sm:grid-cols-3 gap-2">${Object.entries(pv).map(([k,v])=>`<div class="p-3 rounded-xl bg-obsidian border border-hairline"><strong class="text-white">${PAGE_LABELS_KA[k]||k}</strong>: ${v.views||0} ნახვა • ${formatDuration(v.timeSec||0)}</div>`).join('')}</div>
+        <div class="space-y-1">${(state.analytics?.recentEvents||[]).slice(0,10).map(e=>`<div class="text-zinc-400">[${e.time}] <strong class="text-white">${e.type}</strong>: ${e.label}</div>`).join('')}</div>`;
+    }
+
+    async function delSrv(id){openServiceEditors.delete(id);state.services=state.services.filter(x=>x.id!==id);renderAllAdminLists();await persistAndSync('სერვისი წაიშალა KV-დან');}
+    async function delGal(id){openGalleryEditors.delete(id);state.gallery=state.gallery.filter(x=>x.id!==id);renderAllAdminLists();await persistAndSync('გალერეიდან წაიშალა');}
+    async function confB(id){const b=state.bookings.find(x=>x.id===id);if(b){b.status='Confirmed';showAdminDashboard();await persistAndSync('ჯავშანი დადასტურდა KV-ში');}}
+    async function delB(id){state.bookings=state.bookings.filter(x=>x.id!==id);showAdminDashboard();await persistAndSync('ჯავშანი წაიშალა');}
+    async function bumpPoll(id){const p=state.accessoryPoll.find(x=>x.id===id);if(p){p.votes=(Number(p.votes)||0)+1;renderAllAdminLists();await persistAndSync('ხმა განახლდა');}}
+    async function delPoll(id){state.accessoryPoll=state.accessoryPoll.filter(x=>x.id!==id);renderAllAdminLists();await persistAndSync('ოფცია წაიშალა');}
+    async function delAcc(id){openAccessoryEditors.delete(id);state.accessories=(state.accessories||[]).filter(x=>x.id!==id);showAdminDashboard();await persistAndSync('აქსესუარი წაიშალა KV-დან');}
+    async function pubR(id){const r=state.reviews.find(x=>x.id===id);if(r){r.status='published';renderAllAdminLists();await persistAndSync('შეფასება გამოქვეყნდა');}}
+    async function delR(id){state.reviews=state.reviews.filter(x=>x.id!==id);renderAllAdminLists();await persistAndSync('შეფასება წაიშალა');}
+    async function delReq(i){state.accessoryRequests.splice(i,1);renderAllAdminLists();await persistAndSync('მოთხოვნა წაიშალა');}
+    async function resetAnalytics(){state.analytics=getDefaultState().analytics;showAdminDashboard();await persistAndSync('ანალიტიკა განულდა');}
+
+    function exportJsonState(){
+      const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bimmerlight-backup.json'; a.click();
+    }
+    function importJsonState(e){
+      const f = e.target.files[0]; if(!f) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        try {
+          state = {...getDefaultState(), ...JSON.parse(r.result)};
+          showAdminDashboard();
+          await persistAndSync('Backup აღდგა და აიტვირთა KV-ში!');
+        } catch {
+          showToast('არასწორი JSON','info');
+        }
+      };
+      r.readAsText(f);
+    }
+
+    (async () => {
+      if (isAdminUnlocked()) {
+        await loadStateFromServer();
+        showAdminDashboard();
+      }
+    })();
+    setInterval(() => { syncAdminTimer(); syncTelemetry(); }, 1000);
+    window.addEventListener('storage', syncTelemetry);
+  </script>
+</body>
+</html>

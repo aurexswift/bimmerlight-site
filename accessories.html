@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ka" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090B" />
+  <title>აქსესუარები | Bimmer Light • BMW BL</title>
+  <meta name="description" content="BMW-ს ფარების აქსესუარების მაღაზია, გამოკითხვა და მოთხოვნა — Bimmer Light • ისანი, თბილისი." />
+  <link rel="canonical" href="https://bimmerlight.ge/accessories.html" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            carbon: '#121216',
+            hairline: '#272730',
+            neon: '#FF1E2E',
+            neonDark: '#C81020'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'Inter', 'sans-serif'],
+            display: ['Inter', '"Noto Sans Georgian"', 'sans-serif']
+          },
+          boxShadow: {
+            'neon-sm': '0 0 16px rgba(255,30,46,0.24)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 30, 46, 0.055), transparent 36%),
+        radial-gradient(circle at 86% 6%, rgba(255, 30, 46, 0.04), transparent 32%),
+        linear-gradient(45deg, rgba(255,255,255,0.012) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.012) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.012) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.012) 75%);
+      background-size: 100% 100%, 100% 100%, 16px 16px, 16px 16px, 16px 16px, 16px 16px;
+      color: #E4E4E7;
+      font-family: 'Noto Sans Georgian', Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .metal-card {
+      background: linear-gradient(165deg, rgba(22,22,28,0.95) 0%, rgba(13,13,17,0.98) 100%);
+      border: 1px solid #272730;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.38);
+    }
+
+    .metal-card-hover {
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .metal-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,30,46,0.45);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.48);
+    }
+
+    .photo-vignette {
+      position: relative;
+      overflow: hidden;
+      background-color: #0d0d11;
+    }
+
+    .photo-vignette::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(9,9,11,0.08) 0%, rgba(9,9,11,0.04) 55%, rgba(9,9,11,0.82) 100%);
+      z-index: 2;
+    }
+
+    /* ==================== LOSS-AVERSION CASCADE TIMER ==================== */
+    @keyframes secBreath {
+      0%, 100% { border-color: rgba(255,30,46,0.36); background: #0e0b0d; }
+      50% { border-color: rgba(255,30,46,0.72); background: #1a0c11; }
+    }
+
+    @keyframes tickSoft {
+      0% { transform: translateY(-1px) scale(1.1); color: #FF8A93; }
+      100% { transform: translateY(0) scale(1); color: inherit; }
+    }
+
+    @keyframes dayDecay {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      22% { transform: translate(-2px, -1px) rotate(-1.7deg); }
+      52% { transform: translate(2px, 1px) rotate(1.4deg); }
+      80% { transform: translate(-1px, 1px) rotate(-0.6deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    @keyframes hourDecay {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      35% { transform: translate(-1.5px, 0) rotate(-1.1deg); }
+      70% { transform: translate(1.5px, 0.5px) rotate(0.8deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    @keyframes minDecay {
+      0% { transform: translateY(0); }
+      40% { transform: translateY(-1.5px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes crackLineFade {
+      0% { opacity: 0.75; transform: scaleX(0.25); }
+      100% { opacity: 0; transform: scaleX(1.1); }
+    }
+
+    @keyframes shimmerCalm {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(240%); }
+    }
+
+    .timer-box {
+      position: relative;
+      background: #0b0b0f;
+      border: 1px solid rgba(255,30,46,0.28);
+      border-radius: 0.65rem;
+      padding: 0.36rem 0.25rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .timer-box::after {
+      content: '';
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 52%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,138,147,0.75), transparent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .box-break-day { animation: dayDecay 0.92s cubic-bezier(0.22, 1, 0.36, 1); border-color: rgba(255,30,46,0.78) !important; }
+    .box-break-day::after { animation: crackLineFade 0.92s ease-out; }
+
+    .box-break-hour { animation: hourDecay 0.72s cubic-bezier(0.22, 1, 0.36, 1); border-color: rgba(255,30,46,0.65) !important; }
+    .box-break-hour::after { animation: crackLineFade 0.72s ease-out; }
+
+    .box-break-min { animation: minDecay 0.52s cubic-bezier(0.22, 1, 0.36, 1); border-color: rgba(255,30,46,0.55) !important; }
+    .box-break-min::after { animation: crackLineFade 0.52s ease-out; }
+
+    .timer-sec-pulse { animation: secBreath 1.4s ease-in-out infinite; }
+    .tick-pop { display: inline-block; animation: tickSoft 0.32s ease-out; }
+
+    .urgency-shell {
+      position: relative;
+      border-radius: 1.25rem;
+      background: linear-gradient(155deg, rgba(255,30,46,0.075), rgba(12,12,16,0.96));
+      border: 1px solid rgba(255,30,46,0.34);
+      padding: 1rem 1.15rem;
+    }
+
+    .urgency-shell.is-critical {
+      background: linear-gradient(155deg, rgba(255,30,46,0.13), rgba(19,10,13,0.97));
+      border-color: rgba(255,30,46,0.62);
+    }
+
+    .deal-bar {
+      border-radius: 0.9rem;
+      background: linear-gradient(180deg, rgba(26,11,15,0.75) 0%, #0b0b0f 100%);
+      border: 1px solid rgba(255,30,46,0.42);
+      padding: 0.65rem 0.72rem;
+    }
+
+    .urgency-track {
+      position: relative;
+      width: 100%;
+      height: 0.38rem;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.07);
+      overflow: hidden;
+    }
+
+    .urgency-fill {
+      position: relative;
+      height: 100%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #9E1320 0%, #E01E2E 70%, #F56470 100%);
+      transition: width 0.45s ease;
+      overflow: hidden;
+    }
+
+    .urgency-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 38%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.26), transparent);
+      animation: shimmerCalm 3s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .timer-sec-pulse, .tick-pop, .box-break-day, .box-break-hour, .box-break-min, .urgency-fill::after {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 lg:py-14 space-y-9">
+    <!-- Header -->
+    <div class="space-y-2.5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/10 border border-neon/25 text-red-200 text-xs font-bold">
+        <i class="fa-solid fa-bag-shopping text-neon"></i>
+        მაღაზია • მარაგშია • ისანი
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">აქსესუარების მაღაზია</h1>
+      <p class="text-sm text-zinc-400 max-w-2xl leading-relaxed">
+        მარაგში არსებული BMW-ს ოპტიკის აქსესუარები აქციებით — სპეციალური ფასი მოქმედებს მხოლოდ ფანჯრის დახურვამდე.
+      </p>
+    </div>
+
+    <!-- High-Conversion Loss-Aversion Batch Timer -->
+    <div id="batchOfferTimer" data-timer-end="" class="urgency-shell space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="space-y-0.5">
+          <span class="font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-bolt text-neon"></i>
+            <span class="urgency-status">ფასდაკლების ფანჯარა იხურება</span>
+          </span>
+          <p class="text-[11px] text-zinc-400">
+            დროის ამოწურვის შემდეგ პარტია ბრუნდება სტანდარტულ ფასზე — <span class="text-red-200 font-semibold">გადადება ძვირდება</span>.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="accSlotsBadge" class="px-2.5 py-1 rounded-lg bg-neon/15 border border-neon/35 text-red-200 text-[11px] font-bold">
+            დარჩა 2 სლოტი
+          </span>
+          <button type="button" onclick="scrollToCatalog()" class="px-3 py-1 rounded-lg bg-neon hover:bg-neonDark text-white text-[11px] font-bold shadow-neon-sm transition">
+            დააფიქსირე ფასი
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2">
+        <div class="timer-box box-d"><div class="t-d font-display font-black text-base text-white leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">დღ</div></div>
+        <div class="timer-box box-h"><div class="t-h font-display font-black text-base text-white leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">სთ</div></div>
+        <div class="timer-box box-m"><div class="t-m font-display font-black text-base text-white leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">წთ</div></div>
+        <div class="timer-box box-s timer-sec-pulse"><div class="t-s font-display font-black text-base text-red-300 leading-none">00</div><div class="text-[10px] text-zinc-400 mt-0.5">წმ</div></div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-zinc-400">
+        <span>დარჩენილი ფანჯარა</span>
+        <span class="text-red-200/90 font-semibold">12 თვე გარანტია • გატანა ისანში (0 ₾)</span>
+      </div>
+      <div class="urgency-track"><div class="t-bar urgency-fill" style="width: 65%"></div></div>
+    </div>
+
+    <!-- For-Sale Accessories Catalog -->
+    <section id="catalogSection" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="text-neon text-xs font-bold uppercase tracking-wider">გასაყიდად • მარაგში</span>
+          <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">აქსესუარების კატალოგი</h2>
+        </div>
+        <span id="accCatalogCount" class="text-xs font-bold text-zinc-400">0 ერთეული</span>
+      </div>
+      <div id="accessoriesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Poll Cards -->
+    <section class="metal-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-square-poll-vertical text-neon"></i>
+          რომელი აქსესუარი ჩამოვიტანოთ შემდეგში?
+        </h2>
+        <span id="pollTotalBadge" class="text-[11px] font-bold text-zinc-400"></span>
+      </div>
+      <div id="pollList" class="space-y-3"></div>
+    </section>
+
+    <!-- Custom Request Form -->
+    <section id="requestFormSection" class="metal-card rounded-3xl p-5 sm:p-6">
+      <form onsubmit="submitReq(event)" class="space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-base font-black text-white flex items-center gap-2">
+            <i class="fa-solid fa-lightbulb text-amber-400"></i>
+            ვერ იპოვე მარაგში? მოითხოვე დეტალი
+          </h2>
+          <p class="text-xs text-zinc-400">მაგალითად: E92 LCI CSL რგოლები, F30 Bi-LED ადაპტერი ან PPF ფირი.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="reqModel" class="block text-xs text-zinc-400 mb-1.5">BMW მოდელი</label>
+            <input id="reqModel" required placeholder="მაგ: E92" class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-4 py-2.5 text-sm text-zinc-100 outline-none transition" />
+          </div>
+          <div>
+            <label for="reqItem" class="block text-xs text-zinc-400 mb-1.5">დეტალი / აქსესუარი</label>
+            <input id="reqItem" required placeholder="მაგ: CSL რგოლები" class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-4 py-2.5 text-sm text-zinc-100 outline-none transition" />
+          </div>
+        </div>
+
+        <button type="submit" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-neon text-white text-xs sm:text-sm font-bold border border-hairline hover:border-neon transition inline-flex items-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i> მოთხოვნის გაგზავნა
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Buy / Order Modal -->
+  <div id="buyModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <form onsubmit="submitAccessoryOrder(event)" class="metal-card rounded-3xl p-5 sm:p-6 max-w-md w-full space-y-4 my-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-neon/15 border border-neon/30 text-[10px] font-black text-red-200 uppercase tracking-wider">
+            <i class="fa-solid fa-bolt text-neon"></i> სპეციალური ფასის დაფიქსირება
+          </div>
+          <h3 id="buyModalTitle" class="text-xl font-black text-white leading-tight"></h3>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-display">
+            <span id="buyModalModel" class="text-zinc-400 uppercase font-bold"></span>
+            <span class="text-zinc-600">•</span>
+            <span id="buyModalOldPrice" class="hidden text-zinc-500 line-through"></span>
+            <span id="buyModalPriceLine" class="text-white font-extrabold"></span>
+            <span id="buyModalSaveBadge" class="hidden px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-sans font-bold"></span>
+          </div>
+        </div>
+        <button type="button" onclick="closeBuyModal()" aria-label="დახურვა" class="w-8 h-8 rounded-xl bg-obsidian border border-hairline text-zinc-400 hover:text-white flex items-center justify-center shrink-0 transition">✕</button>
+      </div>
+
+      <!-- Same Product Countdown Timer -->
+      <div id="buyModalTimer" data-timer-end="" class="deal-bar space-y-2">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="urgency-status font-bold text-zinc-100 flex items-center gap-1.5">
+            <i class="fa-solid fa-fire-flame-curved text-neon"></i>
+            ფასდაკლების ფანჯარა იხურება
+          </span>
+          <span id="buyModalSlots" class="text-[10px] font-bold text-red-200">ბოლო სლოტები</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <div class="timer-box box-d !py-1.5"><div class="t-d font-display font-black text-xs text-white leading-none">00</div><div class="text-[9px] text-zinc-400">დღ</div></div>
+          <div class="timer-box box-h !py-1.5"><div class="t-h font-display font-black text-xs text-white leading-none">00</div><div class="text-[9px] text-zinc-400">სთ</div></div>
+          <div class="timer-box box-m !py-1.5"><div class="t-m font-display font-black text-xs text-white leading-none">00</div><div class="text-[9px] text-zinc-400">წთ</div></div>
+          <div class="timer-box box-s timer-sec-pulse !py-1.5"><div class="t-s font-display font-black text-xs text-red-300 leading-none">00</div><div class="text-[9px] text-zinc-400">წმ</div></div>
+        </div>
+        <div class="urgency-track"><div class="t-bar urgency-fill" style="width:72%"></div></div>
+      </div>
+
+      <input type="hidden" id="buyAccId" />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">სახელი</label>
+          <input id="buyName" required placeholder="მაგ: გიო" class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">ტელეფონი</label>
+          <input id="buyPhone" required placeholder="5XX XX XX XX" class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+        </div>
+      </div>
+
+      <!-- Segmented Delivery Mode -->
+      <div class="space-y-1.5">
+        <label class="block text-[11px] text-zinc-400">მიღების წესი</label>
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-obsidian border border-hairline">
+          <button type="button" id="modeCourierBtn" onclick="setDeliveryMode('courier')" class="py-2 px-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 bg-neon text-white shadow-neon-sm whitespace-nowrap">
+            <i class="fa-solid fa-motorcycle"></i>
+            <span>საკურიერო +<span id="courierFeeLabel">10</span>₾</span>
+          </button>
+          <button type="button" id="modePickupBtn" onclick="setDeliveryMode('pickup')" class="py-2 px-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 text-zinc-300 hover:text-white whitespace-nowrap">
+            <i class="fa-solid fa-store"></i>
+            <span>ისანი • 0₾</span>
+          </button>
+        </div>
+        <input type="hidden" id="buyDeliveryMode" value="courier" />
+      </div>
+
+      <div id="buyAddressWrap">
+        <label class="block text-[11px] text-zinc-400 mb-1">მისამართი (თბილისი)</label>
+        <input id="buyAddress" required placeholder="მაგ: ისანი, ქეთევან დედოფლის გამზ." class="w-full bg-obsidian border border-hairline focus:border-neon rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition" />
+      </div>
+
+      <div class="rounded-2xl bg-obsidian/90 border border-hairline p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-3">
+          <label for="buyQty" class="text-xs text-zinc-400 font-semibold">რაოდენობა</label>
+          <div class="inline-flex items-center gap-1.5">
+            <button type="button" onclick="stepBuyQty(-1)" class="w-8 h-8 rounded-lg bg-carbon border border-hairline text-white font-bold hover:border-neon transition">−</button>
+            <input id="buyQty" type="number" min="1" max="20" value="1" oninput="updateBuyTotal()" class="w-12 bg-carbon border border-hairline rounded-lg py-1.5 text-center text-sm font-display font-black text-white outline-none" />
+            <button type="button" onclick="stepBuyQty(1)" class="w-8 h-8 rounded-lg bg-carbon border border-hairline text-white font-bold hover:border-neon transition">+</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-zinc-400 pt-1 border-t border-hairline/60">
+          <span>მიწოდება</span>
+          <span id="buyDeliverySummary" class="font-display font-bold text-zinc-200">+10 ₾</span>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs font-bold text-white">სულ გადასახდელი</span>
+          <span id="buyTotalDisplay" class="text-xl font-black text-neon font-display">0 ₾</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2 pt-0.5">
+        <button type="submit" class="flex-1 py-3 rounded-xl bg-neon hover:bg-neonDark text-white text-xs sm:text-sm font-black shadow-neon-sm transition">
+          შეკვეთის დადასტურება
+        </button>
+        <button type="button" onclick="orderViaWhatsApp()" class="px-4 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    let lastVotedId = null;
+    let activeBuyItem = null;
+
+    function scrollToCatalog() {
+      document.getElementById('catalogSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function getAccPhoto(url) {
+      return url && String(url).trim()
+        ? String(url).trim()
+        : (state.settings?.heroAfter || state.settings?.heroBefore || '');
+    }
+
+    function getDeliveryMode() {
+      return document.getElementById('buyDeliveryMode')?.value || 'courier';
+    }
+
+    function getCourierFee() {
+      const configured = Number(state.settings?.courierFee);
+      return Number.isFinite(configured) && configured >= 0 ? configured : 10;
+    }
+
+    function setDeliveryMode(mode) {
+      const normalized = mode === 'pickup' ? 'pickup' : 'courier';
+      const hidden = document.getElementById('buyDeliveryMode');
+      if (hidden) hidden.value = normalized;
+
+      const courierBtn = document.getElementById('modeCourierBtn');
+      const pickupBtn = document.getElementById('modePickupBtn');
+      const activeCls = ['bg-neon', 'text-white', 'shadow-neon-sm'];
+      const idleCls = ['text-zinc-300', 'hover:text-white'];
+
+      if (courierBtn && pickupBtn) {
+        if (normalized === 'courier') {
+          courierBtn.classList.add(...activeCls);
+          courierBtn.classList.remove(...idleCls);
+          pickupBtn.classList.remove(...activeCls);
+          pickupBtn.classList.add(...idleCls);
+        } else {
+          pickupBtn.classList.add(...activeCls);
+          pickupBtn.classList.remove(...idleCls);
+          courierBtn.classList.remove(...activeCls);
+          courierBtn.classList.add(...idleCls);
+        }
+      }
+
+      const isCourier = normalized === 'courier';
+      const wrap = document.getElementById('buyAddressWrap');
+      const addr = document.getElementById('buyAddress');
+      if (wrap) wrap.classList.toggle('hidden', !isCourier);
+      if (addr) addr.required = isCourier;
+      updateBuyTotal();
+    }
+
+    function stepBuyQty(delta) {
+      const input = document.getElementById('buyQty');
+      if (!input) return;
+      const next = Math.max(1, Math.min(20, (Number(input.value) || 1) + delta));
+      input.value = String(next);
+      updateBuyTotal();
+    }
+
+    function syncBatchTimer() {
+      const slots = Number(state.settings?.slotsLeft ?? 2);
+      const slotsBadge = document.getElementById('accSlotsBadge');
+      if (slotsBadge) slotsBadge.textContent = slots <= 1 ? 'ბოლო 1 სლოტი' : `დარჩა ${slots} სლოტი`;
+
+      const batchTimer = document.getElementById('batchOfferTimer');
+      if (!batchTimer) return;
+      const nearestEnd = (state.settings?.promoEnd ? new Date(state.settings.promoEnd).getTime() : NaN)
+        || (Date.now() + 3 * 86400 * 1000 + 3600 * 1000);
+      batchTimer.dataset.timerEnd = new Date(nearestEnd).toISOString();
+    }
+
+    function triggerDecayAnim(box, cls, durationMs) {
+      if (!box) return;
+      box.classList.remove(cls);
+      void box.offsetWidth;
+      box.classList.add(cls);
+      setTimeout(() => box.classList.remove(cls), durationMs);
+    }
+
+    function enhanceUrgencyTimers() {
+      const now = Date.now();
+      document.querySelectorAll('[data-timer-end]').forEach(el => {
+        const endMs = el.dataset.timerEnd ? new Date(el.dataset.timerEnd).getTime() : now + 3 * 86400 * 1000;
+        const diff = Math.max(0, endMs - now);
+
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+
+        const prev = { d: el.dataset.prevD, h: el.dataset.prevH, m: el.dataset.prevM };
+
+        const setUnit = (sel, boxSel, val, animCls, dur, prevKey, isSec) => {
+          const node = el.querySelector(sel);
+          const box = el.querySelector(boxSel);
+          if (!node) return;
+          const next = String(val).padStart(2, '0');
+          if (node.textContent !== next) {
+            node.textContent = next;
+            if (isSec) {
+              node.classList.remove('tick-pop');
+              void node.offsetWidth;
+              node.classList.add('tick-pop');
+            } else if (prev[prevKey] !== undefined && Number(next) < Number(prev[prevKey])) {
+              triggerDecayAnim(box, animCls, dur);
+              node.classList.remove('tick-pop');
+              void node.offsetWidth;
+              node.classList.add('tick-pop');
+            }
+          }
+        };
+
+        setUnit('.t-d', '.box-d', d, 'box-break-day', 920, 'd', false);
+        setUnit('.t-h', '.box-h', h, 'box-break-hour', 720, 'h', false);
+        setUnit('.t-m', '.box-m', m, 'box-break-min', 520, 'm', false);
+        setUnit('.t-s', '.box-s', s, '', 320, 's', true);
+
+        el.dataset.prevD = String(d);
+        el.dataset.prevH = String(h);
+        el.dataset.prevM = String(m);
+
+        const shell = el.closest('.urgency-shell') || el;
+        const statusEl = el.querySelector('.urgency-status');
+        const isCritical = diff > 0 && diff <= 6 * 3600 * 1000;
+        shell.classList.toggle('is-critical', isCritical);
+        if (statusEl) {
+          statusEl.textContent = diff <= 0
+            ? 'ფასდაკლება დასრულდა — მოქმედებს სტანდარტული ფასი'
+            : isCritical
+              ? 'ბოლო საათები — ფასი მალე გაიზრდება'
+              : 'ფასდაკლების ფანჯარა იხურება';
+        }
+
+        const bar = el.querySelector('.t-bar');
+        if (bar) {
+          const ratio = Math.max(8, Math.min(100, (diff / (4 * 86400000)) * 100));
+          bar.style.width = `${ratio.toFixed(1)}%`;
+        }
+      });
+    }
+
+    function renderAccessoriesCatalog() {
+      const list = Array.isArray(state.accessories) ? state.accessories : [];
+      const countEl = document.getElementById('accCatalogCount');
+      if (countEl) countEl.textContent = `${list.length} ერთეული`;
+
+      const grid = document.getElementById('accessoriesGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="metal-card rounded-2xl p-6 col-span-full text-center text-xs text-zinc-400">მარაგში აქსესუარები მალე დაემატება.</div>`;
+        return;
+      }
+
+      const fallbackEnd = state.settings?.promoEnd || new Date(Date.now() + 3 * 86400 * 1000 + 3600 * 1000).toISOString();
+
+      grid.innerHTML = list.map(a => {
+        const price = Number(a.price) || 0;
+        const disc = Number(a.discountPercent) || 0;
+        const finalPrice = typeof calcDiscounted === 'function' ? calcDiscounted(price, disc) : price;
+        const hasDisc = disc > 0 && finalPrice < price;
+        const saved = Math.max(0, price - finalPrice);
+        const detailHref = `accessories-details.html?id=${encodeURIComponent(a.id || '')}`;
+        const timerEnd = a.timerEnd || fallbackEnd;
+
+        return `
+          <article class="metal-card metal-card-hover rounded-3xl overflow-hidden flex flex-col">
+            <a href="${detailHref}" class="photo-vignette h-48 relative block">
+              <img src="${escapeAttr(getAccPhoto(a.photo))}" alt="${escapeAttr(a.title || '')}" class="w-full h-full object-cover object-center" onerror="handleImgError(this,'${escapeAttr(a.model || 'BMW BL')}')" />
+              ${hasDisc ? `<span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-neon text-white text-[11px] font-black shadow-neon-sm">-${disc}%</span>` : ''}
+            </a>
+
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="text-[11px] font-bold text-neon uppercase tracking-wider">
+                  ${a.model || 'Universal BMW'} <span class="text-zinc-500">•</span> <span class="text-emerald-400 font-semibold">მარაგშია</span>
+                </div>
+                <a href="${detailHref}" class="block text-lg font-black text-white hover:text-red-200 leading-snug transition">${a.title || ''}</a>
+                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2">${a.desc || 'ორიგინალი/OEM თავსებადობის აქსესუარი BMW-ს ფარებისთვის.'}</p>
+              </div>
+
+              <div data-timer-end="${escapeAttr(timerEnd)}" class="deal-bar space-y-2">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="urgency-status font-semibold text-zinc-200">ფასდაკლების ფანჯარა იხურება</span>
+                  <span class="text-[10px] text-red-200 font-bold">${saved > 0 ? `ზოგავ ${saved} ₾` : 'აქცია'}</span>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <div class="timer-box box-d !py-1.5"><div class="t-d font-display font-black text-xs text-white leading-none">00</div><div class="text-[9px] text-zinc-400">დღ</div></div>
+                  <div class="timer-box box-h !py-1.5"><div class="t-h font-display font-black text-xs text-white leading-none">00</div><div class="text-[9px] text-zinc-400">სთ</div></div>
+                  <div class="timer-box box-m !py-1.5"><div class="t-m font-display font-black text-xs text-white leading-none">00</div><div class="text-[9px] text-zinc-400">წთ</div></div>
+                  <div class="timer-box box-s timer-sec-pulse !py-1.5"><div class="t-s font-display font-black text-xs text-red-300 leading-none">00</div><div class="text-[9px] text-zinc-400">წმ</div></div>
+                </div>
+                <div class="urgency-track"><div class="t-bar urgency-fill" style="width:72%"></div></div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-hairline/70">
+                <div class="flex items-baseline gap-2">
+                  ${hasDisc ? `<span class="text-xs text-zinc-500 line-through font-display">${price} ₾</span>` : ''}
+                  <span class="text-xl font-black text-white font-display">${finalPrice} ₾</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <a href="${detailHref}" class="px-3 py-2 rounded-xl bg-carbon hover:bg-white/10 text-zinc-200 text-xs font-bold border border-hairline transition">
+                    დეტალურად
+                  </a>
+                  <button type="button" onclick="openBuyModal('${escapeAttr(a.id)}')" class="px-3.5 py-2 rounded-xl bg-neon hover:bg-neonDark text-white text-xs font-bold shadow-neon-sm transition">
+                    ყიდვა
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openBuyModal(id) {
+      const acc = (state.accessories || []).find(x => x.id === id);
+      if (!acc) return;
+      const price = Number(acc.price) || 0;
+      const disc = Number(acc.discountPercent) || 0;
+      const unitPrice = typeof calcDiscounted === 'function' ? calcDiscounted(price, disc) : price;
+      const savedPerUnit = Math.max(0, price - unitPrice);
+      activeBuyItem = { ...acc, unitPrice };
+
+      document.getElementById('buyAccId').value = acc.id;
+      document.getElementById('buyModalTitle').textContent = acc.title || '';
+      document.getElementById('buyModalModel').textContent = acc.model || 'BMW';
+      document.getElementById('buyModalPriceLine').textContent = `${unitPrice} ₾ / ცალი`;
+
+      const oldEl = document.getElementById('buyModalOldPrice');
+      const saveEl = document.getElementById('buyModalSaveBadge');
+      if (savedPerUnit > 0) {
+        oldEl.textContent = `${price} ₾`;
+        oldEl.classList.remove('hidden');
+        saveEl.textContent = `ზოგავ ${savedPerUnit} ₾`;
+        saveEl.classList.remove('hidden');
+      } else {
+        oldEl.classList.add('hidden');
+        saveEl.classList.add('hidden');
+      }
+
+      const modalTimer = document.getElementById('buyModalTimer');
+      if (modalTimer) {
+        const endIso = acc.timerEnd
+          || state.settings?.promoEnd
+          || new Date(Date.now() + 3 * 86400 * 1000 + 3600 * 1000).toISOString();
+        modalTimer.dataset.timerEnd = endIso;
+        delete modalTimer.dataset.prevD;
+        delete modalTimer.dataset.prevH;
+        delete modalTimer.dataset.prevM;
+      }
+
+      const slots = Number(state.settings?.slotsLeft ?? 2);
+      const slotsEl = document.getElementById('buyModalSlots');
+      if (slotsEl) slotsEl.textContent = slots <= 1 ? 'ბოლო 1 სლოტი' : `დარჩა ${slots} სლოტი`;
+
+      document.getElementById('buyQty').value = '1';
+      document.getElementById('courierFeeLabel').textContent = String(getCourierFee());
+      setDeliveryMode('courier');
+      enhanceUrgencyTimers();
+      document.getElementById('buyModal').classList.remove('hidden');
+    }
+
+    function closeBuyModal() {
+      document.getElementById('buyModal').classList.add('hidden');
+      activeBuyItem = null;
+    }
+
+    function updateBuyTotal() {
+      const qty = Math.max(1, Number(document.getElementById('buyQty').value) || 1);
+      const subtotal = qty * (Number(activeBuyItem?.unitPrice) || 0);
+      const isCourier = getDeliveryMode() === 'courier';
+      const deliveryFee = isCourier ? getCourierFee() : 0;
+      const total = subtotal + deliveryFee;
+
+      const summary = document.getElementById('buyDeliverySummary');
+      if (summary) {
+        summary.textContent = isCourier ? `+${deliveryFee} ₾ (საკურიერო)` : '0 ₾ (უფასო • ისანი)';
+        summary.className = isCourier
+          ? 'font-display font-bold text-zinc-200'
+          : 'font-bold text-emerald-400';
+      }
+      document.getElementById('buyTotalDisplay').textContent = `${total} ₾`;
+    }
+
+    function submitAccessoryOrder(e) {
+      e.preventDefault();
+      if (!activeBuyItem) return;
+      const qty = Math.max(1, Number(document.getElementById('buyQty').value) || 1);
+      const mode = getDeliveryMode();
+      const deliveryFee = mode === 'courier' ? getCourierFee() : 0;
+      const total = qty * activeBuyItem.unitPrice + deliveryFee;
+      const code = 'ACC-' + Math.floor(1000 + Math.random() * 9000);
+      const deliveryLabel = mode === 'courier'
+        ? `საკურიერო +${deliveryFee} ₾`
+        : 'ადგილიდან გატანა (ისანი)';
+
+      state.bookings = state.bookings || [];
+      state.bookings.unshift({
+        id: 'ord_' + Date.now(),
+        code,
+        name: document.getElementById('buyName').value.trim(),
+        phone: document.getElementById('buyPhone').value.trim(),
+        model: activeBuyItem.model || 'BMW',
+        address: mode === 'courier' ? document.getElementById('buyAddress').value.trim() : 'ისანი (ადგილიდან გატანა)',
+        deliveryMode: mode,
+        deliveryFee,
+        serviceId: activeBuyItem.id,
+        serviceTitle: `${activeBuyItem.title} ×${qty} • ${deliveryLabel} • ${total} ₾`,
+        status: 'Pending',
+        date: new Date().toISOString().slice(0, 10)
+      });
+
+      trackCta('აქსესუარის ყიდვა');
+      persistState();
+      if (typeof saveStateToServer === 'function') saveStateToServer().catch(() => {});
+      closeBuyModal();
+      e.target.reset();
+      showToast(`შეკვეთა #${code} მიღებულია!`);
+    }
+
+    function orderViaWhatsApp() {
+      if (!activeBuyItem) return;
+      const qty = Math.max(1, Number(document.getElementById('buyQty').value) || 1);
+      const mode = getDeliveryMode();
+      const deliveryFee = mode === 'courier' ? getCourierFee() : 0;
+      const total = qty * activeBuyItem.unitPrice + deliveryFee;
+      const addr = mode === 'courier'
+        ? (document.getElementById('buyAddress').value.trim() || 'თბილისი')
+        : 'ადგილიდან გატანა (ისანი)';
+      const phone = (state.settings?.phone || '995555000000').replace(/\D/g, '');
+      const msg = encodeURIComponent(
+        `გამარჯობა, მინდა აქსესუარის ყიდვა: ${activeBuyItem.title} (${activeBuyItem.model || 'BMW'}) ×${qty}, მიღება: ${addr}, ჯამი: ${total} ₾`
+      );
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank', 'noopener');
+    }
+
+    function renderPoll() {
+      const list = Array.isArray(state.accessoryPoll) ? state.accessoryPoll : [];
+      const tot = list.reduce((s, p) => s + (Number(p.votes) || 0), 0);
+      const badge = document.getElementById('pollTotalBadge');
+      if (badge) badge.textContent = `სულ ${tot} ხმა`;
+      const denom = tot || 1;
+
+      document.getElementById('pollList').innerHTML = list.map(p => {
+        const votes = Number(p.votes) || 0;
+        const pct = Math.round((votes / denom) * 100);
+        const popClass = p.id === lastVotedId ? 'tick-pop' : '';
+        return `
+          <button type="button" onclick="votePoll('${p.id}')" class="w-full text-left rounded-2xl bg-obsidian/90 border border-hairline metal-card-hover p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-zinc-100">
+              <span class="flex items-center gap-2"><i class="fa-solid fa-circle-plus text-neon text-xs"></i>${p.title}</span>
+              <span class="font-display text-xs text-zinc-300 shrink-0 ${popClass}">${pct}% <span class="text-zinc-500">(${votes})</span></span>
+            </div>
+            <div class="urgency-track">
+              <div class="urgency-fill" style="width:${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+      lastVotedId = null;
+    }
+
+    function votePoll(id) {
+      const item = (state.accessoryPoll || []).find(p => p.id === id);
+      if (item) {
+        item.votes = (Number(item.votes) || 0) + 1;
+        lastVotedId = id;
+        trackCta('გამოკითხვაში ხმა');
+        persistState();
+        if (typeof saveStateToServer === 'function') saveStateToServer().catch(() => {});
+        renderPoll();
+        showToast('ხმა დაფიქსირდა!');
+      }
+    }
+
+    function submitReq(e) {
+      e.preventDefault();
+      state.accessoryRequests = state.accessoryRequests || [];
+      state.accessoryRequests.unshift({
+        model: reqModel.value.trim(),
+        item: reqItem.value.trim(),
+        date: new Date().toISOString().slice(0, 10)
+      });
+      trackCta('აქსესუარის მოთხოვნა');
+      persistState();
+      if (typeof saveStateToServer === 'function') saveStateToServer().catch(() => {});
+      e.target.reset();
+      showToast('მოთხოვნა გაიგზავნა!');
+    }
+
+    (async () => {
+      await loadStateFromServer();
+      mountShell('accessories');
+      initAnalyticsForPage('accessories');
+      syncBatchTimer();
+      renderAccessoriesCatalog();
+      renderPoll();
+      enhanceUrgencyTimers();
+      setInterval(enhanceUrgencyTimers, 1000);
+    })();
+  </script>
+</body>
+</html>
